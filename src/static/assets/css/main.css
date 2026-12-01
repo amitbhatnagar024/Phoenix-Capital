@@ -171,7 +171,7 @@ body.menu-open .site-header { z-index: 130; background: transparent; border-colo
 .page-hero__media { position: absolute; z-index: -2; inset: 0 0 0 40%; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
 .page-hero__media img { width: 100%; height: 100%; object-fit: cover; opacity: .75; }
 .page-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, rgba(11,14,19,.5) 35%, rgba(11,14,19,.15) 100%), linear-gradient(0deg, var(--bg), rgba(11,14,19,0) 40%); }
-.page.hero__line { position: absolute; z-index: -1; top: 0; height: 100%; left: 40%; width: calc(60% * .22); pointer-events: none; }
+.page-hero__line { position: absolute; z-index: -1; top: 0; height: 100%; left: 40%; width: calc(60% * .22); pointer-events: none; }
 .page-hero__line line { stroke: var(--gold); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .page-hero__text { max-width: 640px; }
 .page-hero .lead { margin-top: 22px; }
@@ -460,3 +460,21 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
 .form-section legend { grid-column: 1 / -1; float: left; width: 100%; padding: 0; margin-bottom: 4px; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--ivory); }
 .form-section legend span { color: var(--gold); margin-right: 10px; font-size: 1.1rem; }
 @media (max-width: 640px) { .form-section { grid-template-columns: 1fr; } }
+
+/* Compact top sections: content starts within the first screen */
+.hero { min-height: min(76vh, 700px); padding: calc(var(--header-h) + 28px) 0 48px; }
+.page-hero { padding: calc(var(--header-h) + clamp(28px, 4vw, 56px)) 0 clamp(36px, 4.5vw, 60px); }
+.page-hero h1 { font-size: clamp(2.2rem, 4vw, 3.5rem); }
+.page-hero .lead { margin-top: 16px; }
+.page-hero .btn-row { margin-top: 26px; }
+.breadcrumb { margin-bottom: 18px; }
+.page-hero .eyebrow, .hero .eyebrow { margin-bottom: 16px; }
+@media (max-width: 860px) {
+  .hero { padding: calc(var(--header-h) + 20px) 0 0; }
+  .hero__media { height: 220px; margin-top: 28px; }
+  .hero .lead { margin-bottom: 26px; }
+  .page-hero { padding: calc(var(--header-h) + 18px) 0 32px; }
+  .page-hero h1 { font-size: clamp(2rem, 8.5vw, 2.6rem); }
+  .page-hero .lead { font-size: 1.02rem; }
+  .breadcrumb { display: none; }
+}
