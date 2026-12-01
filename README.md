@@ -1,35 +1,33 @@
-# Phoenix Accountancy: website
+# Phoenix Capital: lending website (dark-gold design)
 
-Static, multi-page website for **www.phoenix-accountancy.co.uk**. Plain HTML, CSS and a small script with no frameworks. It can be hosted on GitHub Pages, Netlify, Cloudflare Pages, Hostinger or any web server.
+Static, multi-page website for **phoenix-capital.uk**: short-term, business-purpose property lending.
 
 ```
-dist/            ← the built website (upload its contents to your host)
-src/config.mjs   ← ALL editable content: contacts, integrations, services, team, guides, articles
-src/pages.mjs    ← page layouts and copy
-src/layout.mjs   ← header, footer, cookie banner, SEO tags, schema, icons
-src/static/      ← CSS, JS, fonts, logo, icons, guide PDFs
-build.mjs        ← `node build.mjs` (live)  ·  `PREVIEW=1 node build.mjs` (preview copy)
-tools/           ← render_assets.py (guide PDFs + share image), fetch_photos.py (self-host photos), shoot.py
-brand-source/    ← supplied logo SVG and design reference
+dist/                ← built site (the GitHub `main` branch holds this)
+src/config.mjs       ← site settings: contacts, form endpoints, navigation, photos
+src/lending-data.mjs ← lending content: products & criteria, compliance wording, transactions, team, articles
+src/pages.mjs        ← page layouts and copy · src/legal-content.json ← legal page wording
+src/layout.mjs       ← header, footer (compliance text), cookie banner, SEO, schema, icons
+build.mjs            ← `node build.mjs` (live) · `PREVIEW=1 node build.mjs` (preview)
+tools/               ← render_assets.py (criteria sheet PDF + share image), fetch_photos.py, shoot.py
+brand-source/        ← supplied logo SVG and redemption statement template (not published)
 ```
 
-The included `dist/` is a **preview build**. It shows a "Preview" bar, switches the forms off, labels unconfirmed details "to confirm", and blocks search engines. For launch, run `node build.mjs` without PREVIEW.
+## Pages
+Home · Lending overview · 6 product pages · Brokers (registration form, contacts, criteria sheet) · About · Insights (5 articles, category filter) · Submit an Enquiry · **Redemption Statements** (request form + safe-payment guidance) · Privacy, Cookie, Terms, Complaints, Important Information · Sitemap · 404.
 
-## Before launch
-1. **Logo.** This uses the supplied `Phoenix-Capital.svg`. `phoenix-logo-dark-bg.svg` is the same artwork with only the black tagline turned ivory, so it can be read on the dark background. `phoenix-mark.svg` (the ribbon "e" and dot) is used for the favicon and small emblems.
-2. **Contact details.** The phone and email were taken from the design image. Confirm them in `site.phone` / `site.email` and set `verified: true`. Also add the office address and opening hours.
-3. **Integrations** (in `src/config.mjs`):
-   - `portalUrl`: your approved client portal. "Access Your Documents" then opens it directly.
-   - `bookingUrl`: your online booking calendar, if you use one. It then appears above the request form.
-   - `forms.consultation` / `forms.referral`: a form handler or CRM endpoint that accepts a POST and returns 200, for example Formspree, Microsoft Forms via Power Automate, or your CRM's web-to-lead endpoint. A hidden `website` field is a spam trap, so discard any submission where it's filled.
-4. **Approved content to supply:** team photos and biographies, the practice introduction, credentials (professional body, AML supervisor, PII, ICO number), case studies (approved and anonymised), and wording for the Privacy Policy, Cookie Policy, Website Terms and Complaints pages. Anything in [square brackets] is a placeholder.
-5. **Review the drafts:** the four Insights articles, the service-page copy and FAQs, the five guide PDFs (re-run `python3 tools/render_assets.py` after editing `downloads` in config), and the VAT calculator, which uses the UK rates of 20%, 5% and 0%.
-6. **Photos.** These are free Unsplash photos, loaded from Unsplash's servers. For launch, run `python3 tools/fetch_photos.py` on a machine with internet access to host them yourself, then remove the Unsplash line from the Cookie Policy.
+## Compliance built in
+- The business-purpose / not-FCA-regulated statement is in every footer and directly under each enquiry form.
+- The risk warning is on product, lending and enquiry pages and in the footer.
+- The enquiry form has a required business-purpose checkbox with the exact wording.
+- The footer shows the legal line, the AML registration placeholder and the ICO placeholder. Nothing states or implies FCA authorisation.
+- The redemption page never publishes bank details. It tells borrowers to confirm payment details by phone.
 
-## Not included yet (add when ready)
-- Careers, Events or Press pages: add them once there's content to publish.
-- Newsletter sign-up: needs an approved mailing platform and wording.
-- Postcode lookup in Find the Right Team: needs defined service areas and contacts.
-
-## Originality
-MT Finance was used only as a reference for the general *types* of pages, such as service pages, referrals, booking, resources and a calculator. No text, layouts, graphics, icons, photos or feature names were taken from it. The visual design follows the client's own design reference, and all copy is original.
+## Before launch (search for `[` brackets and `verified: false`)
+1. **Lending company name.** The website says Phoenix Capital is a trading name of *Phoenix Accountancy Service Ltd* (company 08778431), but the redemption statement template names *Phoenix Capital (U.K.) Limited*. Make these consistent everywhere: `compliance.legalLine` in lending-data.mjs, loan documents, statements and the Land Registry charge.
+2. **Contacts:** the phone 020 7993 2737 comes from the redemption template; confirm it and the email addresses.
+3. **Lending figures and criteria** (all placeholders), procuration fee terms, team, story, funding approach, transactions and testimonials (genuine and consented only).
+4. **Form endpoints:** `site.forms` (enquiry, broker, redemption).
+5. **Legal pages:** the Privacy Policy has full standard wording with [bracketed] items. The other legal pages need solicitor wording.
+6. **Photos:** free Unsplash photos, loaded from Unsplash. Self-host them with `python3 tools/fetch_photos.py`, then remove the Unsplash lines from the Cookie and Privacy policies.
+7. Build without PREVIEW for launch.
