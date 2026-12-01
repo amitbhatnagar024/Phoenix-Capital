@@ -478,3 +478,32 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
   .page-hero .lead { font-size: 1.02rem; }
   .breadcrumb { display: none; }
 }
+
+/* ---- Brand watermark: the logo's ribbon "e" in gold, very faint ---- */
+.hero::before, .page-hero::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  background: url("../img/brand/e-watermark.svg") no-repeat center / contain;
+  aspect-ratio: 240 / 132; opacity: .055;
+}
+.hero::before { left: -7vw; bottom: -6%; width: min(56vw, 820px); }
+.page-hero::before { right: -6vw; top: 50%; transform: translateY(-46%); width: min(58vw, 760px); }
+.page-hero--image::before { right: auto; left: -9vw; top: auto; bottom: -28%; transform: none; width: min(44vw, 620px); }
+@media (max-width: 860px) { .hero::before { width: 120vw; left: -30vw; bottom: auto; top: 8%; } .page-hero--image::before { display: none; } .page-hero::before { width: 110vw; right: -40vw; } }
+
+/* ---- Motion: the gold diagonal line draws itself on load ---- */
+@keyframes line-draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.hero__line, .page-hero__line { animation: line-draw 1.8s cubic-bezier(.65, 0, .35, 1) .35s both; }
+
+/* ---- Motion: very slow zoom on the home photograph ---- */
+@keyframes slow-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+.hero__media img { transform-origin: 62% 40%; animation: slow-zoom 24s ease-out both; }
+
+/* ---- Motion: the ribbon "e" rises in the closing strip ---- */
+@keyframes e-rise { from { clip-path: circle(0% at 0% 100%); transform: translate(-6px, 8px); opacity: .2; } to { clip-path: circle(150% at 0% 100%); transform: none; opacity: 1; } }
+.js .e-rise[data-reveal] { opacity: 1; transform: none; }
+.js .e-rise img { clip-path: circle(0% at 0% 100%); }
+.js .e-rise.is-in img { animation: e-rise 1.6s cubic-bezier(.22, .8, .3, 1) .2s both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__line, .page-hero__line, .hero__media img, .js .e-rise.is-in img { animation: none !important; }
+  .js .e-rise img { clip-path: none; }
+}
