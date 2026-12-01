@@ -575,3 +575,7 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
   .hero::before { width: 190vw; left: -45vw; top: 4%; opacity: .16; }
   .page-hero::before, .page-hero--image::before { width: 170vw; left: -40vw; top: -30%; opacity: .14; }
 }
+/* v4 tweak: a little brighter so it reads light gold */
+.hero::before { opacity: .26; }
+.page-hero::before, .page-hero--image::before { opacity: .2; }
+@media (max-width: 860px) { .hero::before { opacity: .2; } .page-hero::before, .page-hero--image::before { opacity: .17; } }
