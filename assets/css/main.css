@@ -560,3 +560,18 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
   .page-hero__media::before { left: auto; right: -6%; width: 70%; opacity: .3; }
   .page-hero::before { opacity: .14; }
 }
+
+/* Watermark v4: one large light-gold ribbon "e" sweeping across the whole header (photo and text) */
+.hero, .page-hero { overflow: hidden; }
+.hero__media::before, .page-hero__media::before { display: none; }
+.hero::before, .page-hero::before, .page-hero--image::before {
+  display: block; content: ""; position: absolute; z-index: -1; pointer-events: none;
+  background: url("../img/brand/e-watermark-light.svg") no-repeat center / contain;
+  aspect-ratio: 240 / 132; transform: none; mix-blend-mode: screen; opacity: .2;
+  left: -6vw; right: auto; top: -10%; bottom: auto; width: 108vw;
+}
+.page-hero::before, .page-hero--image::before { top: -55%; width: 100vw; left: -2vw; opacity: .16; }
+@media (max-width: 860px) {
+  .hero::before { width: 190vw; left: -45vw; top: 4%; opacity: .16; }
+  .page-hero::before, .page-hero--image::before { width: 170vw; left: -40vw; top: -30%; opacity: .14; }
+}
