@@ -539,3 +539,24 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
   .hero::before { width: 115vw; left: -20vw; top: 6%; opacity: .09; }
   .page-hero::before, .page-hero--image::before { display: block; width: 105vw; left: auto; right: -35vw; top: 50%; bottom: auto; transform: translateY(-50%); opacity: .08; }
 }
+
+/* Logo: taller artwork (bigger tagline), so give it a little more height */
+.brand__logo { height: 62px; }
+.site-header.is-solid .brand__logo { height: 54px; }
+@media (max-width: 1140px) { .brand__logo { height: 52px; } .site-header.is-solid .brand__logo { height: 48px; } }
+
+/* Watermark v3: gold ribbon "e" on the photograph itself */
+.hero::before, .page-hero--image::before { display: none; }
+.hero__media::before, .page-hero__media::before {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  background: url("../img/brand/e-watermark.svg") no-repeat center / contain;
+  aspect-ratio: 240 / 132; opacity: .5; mix-blend-mode: screen;
+}
+.hero__media::before { left: 24%; top: 7%; width: 52%; }
+.page-hero__media::before { left: 30%; top: 50%; transform: translateY(-50%); width: 46%; opacity: .45; }
+.page-hero::before { opacity: .2; }
+@media (max-width: 860px) {
+  .hero__media::before { left: 6%; top: 10%; width: 56%; }
+  .page-hero__media::before { left: auto; right: -6%; width: 70%; opacity: .3; }
+  .page-hero::before { opacity: .14; }
+}
