@@ -243,7 +243,7 @@ ${cookieUI(r)}
 
 /* --------------------------------------------------------- shared blocks */
 export const pageHero = (r, { crumbs = [], eyebrow, title, lead, image, actions = "" }) => `
-<section class="page-hero">
+<section class="page-hero${image ? " page-hero--image" : ""}">
   ${image ? `<div class="page-hero__media">${img(r, image, { alt: "", eager: true, sizes: "60vw" })}</div>${diag("page-hero__line")}` : ""}
   <div class="container">
     <div class="page-hero__text">
@@ -260,7 +260,7 @@ export const heroLine = diag("hero__line");
 export const ctaBand = (r, { title = "Tell us about your next transaction.", lead = "Share the essentials and a member of our lending team will respond with a clear view." } = {}) => `
 <section class="cta-band section">
   <div class="container narrow">
-    <div class="emblem-ring">${emblemImg(r, "")}</div>
+    <div class="emblem-ring e-rise" data-reveal>${emblemImg(r, "")}</div>
     <h2 data-reveal>${title}</h2>
     <p class="lead" data-reveal style="--d:.08s">${lead}</p>
     <div class="btn-row" data-reveal style="--d:.14s"><a class="btn" href="${r("contact/")}">Submit an Enquiry</a><a class="link" href="${r("lending/")}">View lending criteria ${arrow}</a></div>
