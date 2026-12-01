@@ -30,6 +30,7 @@
     <a class="brand" href="../" aria-label="Phoenix Capital, home"><img class="brand__logo" src="../assets/img/brand/phoenix-logo-dark-bg.svg" width="631" height="218" alt=""></a>
     <nav class="nav" aria-label="Main"><ul><li><a href="../lending/">Lending</a></li><li><a href="../brokers/" aria-current="page">Brokers</a></li><li><a href="../about/">About</a></li><li><a href="../insights/">Insights</a></li><li><a href="../contact/">Contact</a></li></ul></nav>
     <div class="header-actions">
+      <a class="login-link" href="../brokers/#broker-portal"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="21" width="28" height="20" rx="2"/><path d="M16 21v-6a8 8 0 0116 0v6"/><circle cx="24" cy="31" r="2.5"/></svg><span>Broker login</span></a>
       <a class="btn btn--sm" href="../contact/">Submit an Enquiry</a>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
@@ -43,6 +44,7 @@
   <div class="mobile-menu__foot">
     <a class="btn" href="../contact/">Submit an Enquiry</a>
     <a class="btn btn--outline" href="../brokers/#register">Register as a Broker</a>
+    <a class="login-link login-link--menu" href="../brokers/#broker-portal"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="21" width="28" height="20" rx="2"/><path d="M16 21v-6a8 8 0 0116 0v6"/><circle cx="24" cy="31" r="2.5"/></svg><span>Broker login</span></a>
   </div>
 </div>
 <main id="main">
@@ -56,7 +58,7 @@
       <p class="eyebrow" data-reveal>Brokers &amp; introducers</p>
       <h1 data-reveal style="--d:.06s">Built to work <span class="gold">alongside you.</span></h1>
       <p class="lead" data-reveal style="--d:.12s">Clear answers, a named contact and your client relationship respected from first call to completion.</p>
-      <div class="btn-row" data-reveal style="--d:.18s"><a class="btn" href="#register">Register as a Broker</a><a class="link" href="#criteria-sheet">Criteria sheet <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a></div>
+      <div class="btn-row" data-reveal style="--d:.18s"><a class="btn" href="#register">Register as a Broker</a><a class="btn btn--outline" href="../brokers/#broker-portal"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="21" width="28" height="20" rx="2"/><path d="M16 21v-6a8 8 0 0116 0v6"/><circle cx="24" cy="31" r="2.5"/></svg>Broker login</a></div>
     </div>
   </div>
 </section>
@@ -69,8 +71,28 @@
     <div class="help-item"><h3>Procuration fees</h3><p>[Procuration fee terms to be confirmed: rate, basis and timing of payment.]</p></div>
   </div>
 </div></section>
-<section class="section alt" id="register"><div class="container grid-2" style="grid-template-columns:1fr 1.6fr">
-  <div><p class="eyebrow">Registration</p><h2>Register as a broker.</h2><p class="mt-m">Complete the form and we'll confirm your registration and introduce your named contact.</p></div>
+<section class="section alt portal-band" id="broker-portal"><div class="container grid-2">
+  <div>
+    <p class="eyebrow">Broker portal</p><h2>Your cases, in one <span class="gold">secure place.</span></h2>
+    <p class="mt-m">Registered brokers have their own login to submit and follow cases, share documents and talk to our lending team. <span class="tbc">portal launching soon</span></p>
+    <ul class="portal-points">
+      <li><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="21" width="28" height="20" rx="2"/><path d="M16 21v-6a8 8 0 0116 0v6"/><circle cx="24" cy="31" r="2.5"/></svg><span><strong>Secure sign-in.</strong> Every login is protected by two-factor authentication.</span></li>
+      <li><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 30h15M17 36h10"/></svg><span><strong>Submit and track cases.</strong> See where each case stands, from enquiry to completion.</span></li>
+      <li><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 31V11M16 19l8-8 8 8"/><path d="M10 29v10h28V29"/></svg><span><strong>Share documents.</strong> Upload valuations, ID and case papers directly, without email attachments.</span></li>
+      <li><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="11" width="36" height="26" rx="1"/><path d="M6 13l18 13 18-13"/></svg><span><strong>Message our team</strong> and request redemption statements for your clients.</span></li>
+    </ul>
+    <div class="btn-row mt-l"><span class="btn btn--disabled" aria-disabled="true"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="21" width="28" height="20" rx="2"/><path d="M16 21v-6a8 8 0 0116 0v6"/><circle cx="24" cy="31" r="2.5"/></svg>Portal login coming soon</span><a class="link" href="#register">Not registered yet? <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a></div>
+  </div>
+  <div class="portal-card" aria-hidden="true">
+    <div class="portal-card__head"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="21" width="28" height="20" rx="2"/><path d="M16 21v-6a8 8 0 0116 0v6"/><circle cx="24" cy="31" r="2.5"/></svg><span>Broker login</span></div>
+    <div class="portal-card__field"><span>Email</span><i></i></div>
+    <div class="portal-card__field"><span>Password</span><i></i></div>
+    <div class="portal-card__field portal-card__code"><span>Authentication code</span><b>• • •  • • •</b></div>
+    <p>Access is set up once your registration has been approved.</p>
+  </div>
+</div></section>
+<section class="section" id="register"><div class="container grid-2" style="grid-template-columns:1fr 1.6fr">
+  <div><p class="eyebrow">Registration</p><h2>Register as a broker.</h2><p class="mt-m">Complete the form and we'll confirm your registration and introduce your named contact.</p><p class="small">Once your firm has been approved, we'll email you an invitation to set up your broker portal login.</p></div>
   <div>
     <form class="form" action="#" method="post" novalidate data-validate data-success="broker-success">
       <p class="preview-notice"><strong>Preview:</strong> this form is switched off while the website is being finalised. Nothing you enter will be sent.</p><div class="form-errors" role="alert" tabindex="-1" hidden><strong>Please check the following:</strong><ul></ul></div>
@@ -91,19 +113,19 @@
         <div class="field field--full"><label for="broker_message">Anything else we should know<span class="opt">(optional)</span></label><textarea id="broker_message" name="broker_message" aria-describedby="broker_message-error" ></textarea><span class="field__error" id="broker_message-error" aria-live="polite"></span></div>
         <div class="field field--full"><label class="consent" for="broker_confirm"><input type="checkbox" id="broker_confirm" name="broker_confirm" value="yes" required data-required="Please confirm to continue." aria-describedby="broker_confirm-error"><span>I confirm that I am a professional introducer and that the cases I introduce will be for business or investment purposes.<span class="req" aria-hidden="true">*</span></span></label><span class="field__error" id="broker_confirm-error" aria-live="polite"></span></div>
       </fieldset>
-      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="form__actions"><p class="form__privacy">We'll use these details to manage your registration. See our <a href="../privacy-policy/">Privacy Policy</a>.</p><button class="btn" type="submit">Register</button></div>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div><input type="hidden" name="form_type" value="broker_registration">
+      <div class="form__actions"><p class="form__privacy">We'll use these details to manage your registration and your broker portal account. See our <a href="../privacy-policy/">Privacy Policy</a>.</p><button class="btn" type="submit">Register</button></div>
     </form>
-    <div class="form-success" id="broker-success" hidden><h2>Thank you.</h2><p>Your registration has been received. A member of our team will be in touch shortly.</p></div>
+    <div class="form-success" id="broker-success" hidden><h2>Thank you.</h2><p>Your registration has been received. We'll check your firm's details and, once approved, email you an invitation to set up your broker portal login.</p></div>
     <div class="compliance"><p><strong>Phoenix Capital provides loans for business and investment purposes only. Our loans are not regulated by the Financial Conduct Authority. We do not lend on properties that are, or will be, occupied by the borrower or a member of their family.</strong></p><p>All loans are subject to status, valuation and underwriting. Your property may be repossessed if you do not keep up repayments on a loan secured on it.</p></div>
   </div>
 </div></section>
-<section class="section"><div class="container grid-2">
+<section class="section alt"><div class="container grid-2">
   <div><p class="eyebrow">Key contacts</p><h2>Who you'll speak to.</h2><p class="mt-m"><span class="tag">Placeholder</span></p></div>
   <div><div class="contact-block"><h3>[Name]</h3><p class="person__role">[Business Development Director]</p><p class="small mb-0">[07XXX XXXXXX]<br>[name]@phoenix-capital.uk</p></div><div class="contact-block"><h3>[Name]</h3><p class="person__role">[Head of Lending]</p><p class="small mb-0">[07XXX XXXXXX]<br>[name]@phoenix-capital.uk</p></div>
     <div class="contact-block"><h3>Broker enquiries</h3><p class="contact-line"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="11" width="36" height="26" rx="1"/><path d="M6 13l18 13 18-13"/></svg><span><a href="mailto:brokers@phoenix-capital.uk">brokers@phoenix-capital.uk</a></span></p><p class="contact-line mb-0"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 6h8l4 10-5 3c2 5 6 9 11 11l3-5 10 4v8c0 2-2 4-4 4C20 41 7 28 6 10c0-2 2-4 4-4z"/></svg><span><a href="tel:+442079932737">020 7993 2737</a><span class="tbc">to confirm</span></span></p></div></div>
 </div></section>
-<section class="section--tight alt" id="criteria-sheet"><div class="container narrow"><div class="downloads">
+<section class="section--tight" id="criteria-sheet"><div class="container narrow"><div class="downloads">
   <div class="download"><svg class="doc" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 30h15M17 36h10"/></svg><div><h3>Lending criteria sheet</h3><p>A one-page summary of our products and criteria for introducers. PDF <span class="tbc">placeholder</span></p></div><a class="btn btn--outline btn--sm" href="../assets/docs/phoenix-capital-criteria-sheet.pdf" download>Download</a></div>
 </div></div></section>
 
