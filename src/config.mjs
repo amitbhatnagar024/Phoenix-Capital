@@ -23,11 +23,18 @@ export const site = {
   redemptionTurnaround: "[X] working days",
   logo: { src: "assets/img/brand/phoenix-logo-dark-bg.svg", width: 631, height: 218 },
   emblem: "assets/img/brand/phoenix-mark.svg",
+  // Odoo (Odoo.sh) address, e.g. "https://portal.phoenix-capital.uk". Leave "" until the portal is live:
+  // the Broker login button then points to the broker portal section, and the broker form stays in demo mode.
+  odoo: "",
   forms: { enquiry: "#", broker: "#", redemption: "#" },   // form handler / CRM endpoints; "#" = demo
   amlLine: base.amlLine,
   icoLine: base.icoLine,
   portalUrl: "",
 };
+
+// Broker registration goes to the Phoenix receiving address in Odoo once site.odoo is set.
+if (site.odoo) site.forms.broker = `${site.odoo.replace(/\/$/, "")}/phoenix/broker-register`;
+site.brokerLogin = site.odoo ? `${site.odoo.replace(/\/$/, "")}/web/login?redirect=/my` : "";
 
 export const compliance = data.compliance;
 

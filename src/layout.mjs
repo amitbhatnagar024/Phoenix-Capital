@@ -46,6 +46,7 @@ const I = {
   globe: `<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 10.5 7 17s-2 12-7 17c-5-5-7-10.5-7-17s2-12 7-17z"/>`,
   pin: `<path d="M24 42s13-12.2 13-23a13 13 0 10-26 0c0 10.8 13 23 13 23z"/><circle cx="24" cy="19" r="4.5"/>`,
   lock: `<rect x="10" y="21" width="28" height="20" rx="2"/><path d="M16 21v-6a8 8 0 0116 0v6"/><circle cx="24" cy="31" r="2.5"/>`,
+  upload: `<path d="M24 31V11M16 19l8-8 8 8"/><path d="M10 29v10h28V29"/>`,
   doc: `<path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 30h15M17 36h10"/>`,
   calc: `<rect x="11" y="5" width="26" height="38" rx="2"/><rect x="16" y="10" width="16" height="8"/><path d="M17 25h2M23 25h2M29 25h2M17 31h2M23 31h2M29 31h2M17 37h2M23 37h2M29 37h2"/>`,
   refer: `<circle cx="15" cy="15" r="5"/><path d="M5 37c0-6 4.5-10 10-10 3 0 5.5 1 7.3 2.8"/><path d="M27 31h15M36 25l6 6-6 6"/>`,
@@ -87,6 +88,10 @@ export const brand = (r) => site.logo
   ? `<a class="brand" href="${r("")}" aria-label="Phoenix Capital, home"><img class="brand__logo" src="${r(site.logo.src)}" width="${site.logo.width}" height="${site.logo.height}" alt=""></a>`
   : `<a class="brand" href="${r("")}" aria-label="Phoenix Capital, home">${emblemImg(r)}<span class="brand__word" aria-hidden="true"><span class="brand__name">PHOENIX</span><span class="brand__sub">ACCOUNTANCY</span></span></a>`;
 
+/* Broker login: straight to the Odoo portal once configured, otherwise to the portal section on the Brokers page */
+export const brokerLoginHref = (r) => site.brokerLogin || r("brokers/") + "#broker-portal";
+export const brokerLoginAttrs = () => (site.brokerLogin ? ' rel="noopener"' : "");
+
 /* ---------------------------------------------------------------- header */
 const header = (r, active) => `
 <a class="skip-link" href="#main">Skip to content</a>
@@ -95,6 +100,7 @@ const header = (r, active) => `
     ${brand(r)}
     <nav class="nav" aria-label="Main"><ul>${nav.map((n) => `<li><a href="${r(n.href)}"${active === n.href ? ' aria-current="page"' : ""}>${n.label}</a></li>`).join("")}</ul></nav>
     <div class="header-actions">
+      <a class="login-link" href="${brokerLoginHref(r)}"${brokerLoginAttrs()}>${icon("lock")}<span>Broker login</span></a>
       <a class="btn btn--sm" href="${r("contact/")}">Submit an Enquiry</a>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
@@ -108,6 +114,7 @@ const header = (r, active) => `
   <div class="mobile-menu__foot">
     <a class="btn" href="${r("contact/")}">Submit an Enquiry</a>
     <a class="btn btn--outline" href="${r("brokers/")}#register">Register as a Broker</a>
+    <a class="login-link login-link--menu" href="${brokerLoginHref(r)}"${brokerLoginAttrs()}>${icon("lock")}<span>Broker login</span></a>
   </div>
 </div>`;
 

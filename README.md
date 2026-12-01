@@ -31,3 +31,10 @@ Home · Lending overview · 6 product pages · Brokers (registration form, conta
 5. **Legal pages:** the Privacy Policy has full standard wording with [bracketed] items. The other legal pages need solicitor wording.
 6. **Photos:** free Unsplash photos, loaded from Unsplash. Self-host them with `python3 tools/fetch_photos.py`, then remove the Unsplash lines from the Cookie and Privacy policies.
 7. Build without PREVIEW for launch.
+
+## Broker portal (Odoo)
+Set `odoo` in `src/config.mjs` to the Odoo.sh address (e.g. `https://portal.phoenix-capital.uk`) and rebuild.
+- "Broker login" (header, mobile menu, Brokers page) then goes straight to `<odoo>/web/login?redirect=/my`.
+- The broker registration form posts to `<odoo>/phoenix/broker-register` (receiving route provided by the
+  Phoenix Odoo module, which must allow this website's origin). It sends `form_type=broker_registration`.
+Until then, Broker login points to the "Broker portal" section on the Brokers page and the form stays in demo mode.

@@ -507,3 +507,25 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
   .hero__line, .page-hero__line, .hero__media img, .js .e-rise.is-in img { animation: none !important; }
   .js .e-rise img { clip-path: none; }
 }
+
+/* ---- Broker login ---- */
+.login-link { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); white-space: nowrap; transition: color .3s; }
+.login-link svg { width: 17px; height: 17px; stroke-width: 2.2; }
+.login-link:hover, .login-link:focus-visible { color: var(--gold-hi); }
+.login-link--menu { justify-content: center; padding: 12px 0 0; font-size: .8rem; }
+.btn svg { width: 17px; height: 17px; stroke-width: 2.2; margin-right: 8px; flex: none; }
+.btn--disabled { background: transparent; color: var(--grey); border-color: var(--bronze); cursor: default; pointer-events: none; }
+.portal-points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; }
+.portal-points li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: start; color: var(--grey); }
+.portal-points svg { width: 26px; height: 26px; color: var(--gold); stroke-width: 1.8; }
+.portal-points strong { color: var(--ivory); font-weight: 500; }
+.portal-band .grid-2 { align-items: center; }
+.portal-card { max-width: 400px; justify-self: center; width: 100%; padding: 34px 32px; border: 1px solid var(--bronze); border-top: 2px solid var(--gold); background: var(--bg); }
+.portal-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; font-family: var(--font-display, serif); font-size: 1.5rem; color: var(--ivory); }
+.portal-card__head svg { width: 22px; height: 22px; color: var(--gold); stroke-width: 2; }
+.portal-card__field { margin-bottom: 16px; }
+.portal-card__field span { display: block; margin-bottom: 7px; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+.portal-card__field i { display: block; height: 44px; border: 1px solid var(--bronze); background: var(--bg-2); }
+.portal-card__code b { display: flex; align-items: center; height: 44px; padding: 0 16px; border: 1px solid var(--gold); background: var(--bg-2); color: var(--gold); letter-spacing: .3em; font-weight: 500; }
+.portal-card p { margin: 18px 0 0; font-size: .85rem; color: var(--grey); }
+@media (max-width: 860px) { .portal-card { margin-top: 36px; } }

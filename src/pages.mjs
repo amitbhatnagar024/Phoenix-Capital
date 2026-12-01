@@ -1,7 +1,7 @@
 // Page definitions for Phoenix Capital (lending) on the dark-gold design.
 import { readFileSync } from "node:fs";
 import { site, compliance, values, products, cases, testimonials, team, brokerContacts, articles, insightCategories, keyTerms } from "./config.mjs";
-import { esc, img, imgAbs, icon, arrow, pageHero, heroLine, ctaBand, crumbsSchema, PREVIEW, phoneLink, emailLink, emblemImg } from "./layout.mjs";
+import { esc, img, imgAbs, icon, arrow, pageHero, heroLine, ctaBand, crumbsSchema, PREVIEW, phoneLink, emailLink, emblemImg, brokerLoginHref, brokerLoginAttrs } from "./layout.mjs";
 
 const LEGAL = JSON.parse(readFileSync(new URL("./legal-content.json", import.meta.url)));
 const fmtDate = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -166,7 +166,7 @@ const brokers = {
   schema: [crumbsSchema([["Brokers", "brokers/"]])],
   body: (r) => `
 ${pageHero(r, { crumbs: [["Brokers", "brokers/"]], eyebrow: "Brokers & introducers", title: "Built to work <span class=\"gold\">alongside you.</span>", lead: "Clear answers, a named contact and your client relationship respected from first call to completion.", image: "city-skyline-dusk",
-  actions: `<a class="btn" href="#register">Register as a Broker</a><a class="link" href="#criteria-sheet">Criteria sheet ${arrow}</a>` })}
+  actions: `<a class="btn" href="#register">Register as a Broker</a><a class="btn btn--outline" href="${brokerLoginHref(r)}"${brokerLoginAttrs()}>${icon("lock")}Broker login</a>` })}
 <section class="section"><div class="container">
   <div class="head"><p class="eyebrow">Working with us</p><h2>What introducers can expect.</h2></div>
   <div class="help-grid" style="grid-template-columns:repeat(2,1fr)">
@@ -176,8 +176,30 @@ ${pageHero(r, { crumbs: [["Brokers", "brokers/"]], eyebrow: "Brokers & introduce
     <div class="help-item"><h3>Procuration fees</h3><p>[Procuration fee terms to be confirmed: rate, basis and timing of payment.]</p></div>
   </div>
 </div></section>
-<section class="section alt" id="register"><div class="container grid-2" style="grid-template-columns:1fr 1.6fr">
-  <div><p class="eyebrow">Registration</p><h2>Register as a broker.</h2><p class="mt-m">Complete the form and we'll confirm your registration and introduce your named contact.</p></div>
+<section class="section alt portal-band" id="broker-portal"><div class="container grid-2">
+  <div>
+    <p class="eyebrow">Broker portal</p><h2>Your cases, in one <span class="gold">secure place.</span></h2>
+    <p class="mt-m">Registered brokers have their own login to submit and follow cases, share documents and talk to our lending team.${site.brokerLogin ? "" : (PREVIEW ? ` <span class="tbc">portal launching soon</span>` : " The portal is launching soon.")}</p>
+    <ul class="portal-points">
+      <li>${icon("lock")}<span><strong>Secure sign-in.</strong> Every login is protected by two-factor authentication.</span></li>
+      <li>${icon("doc")}<span><strong>Submit and track cases.</strong> See where each case stands, from enquiry to completion.</span></li>
+      <li>${icon("upload")}<span><strong>Share documents.</strong> Upload valuations, ID and case papers directly, without email attachments.</span></li>
+      <li>${icon("mail")}<span><strong>Message our team</strong> and request redemption statements for your clients.</span></li>
+    </ul>
+    <div class="btn-row mt-l">${site.brokerLogin
+      ? `<a class="btn" href="${site.brokerLogin}" rel="noopener">${icon("lock")}Log in to the broker portal</a>`
+      : `<span class="btn btn--disabled" aria-disabled="true">${icon("lock")}Portal login coming soon</span>`}<a class="link" href="#register">Not registered yet? ${arrow}</a></div>
+  </div>
+  <div class="portal-card" aria-hidden="true">
+    <div class="portal-card__head">${icon("lock")}<span>Broker login</span></div>
+    <div class="portal-card__field"><span>Email</span><i></i></div>
+    <div class="portal-card__field"><span>Password</span><i></i></div>
+    <div class="portal-card__field portal-card__code"><span>Authentication code</span><b>• • •  • • •</b></div>
+    <p>Access is set up once your registration has been approved.</p>
+  </div>
+</div></section>
+<section class="section" id="register"><div class="container grid-2" style="grid-template-columns:1fr 1.6fr">
+  <div><p class="eyebrow">Registration</p><h2>Register as a broker.</h2><p class="mt-m">Complete the form and we'll confirm your registration and introduce your named contact.</p><p class="small">Once your firm has been approved, we'll email you an invitation to set up your broker portal login.</p></div>
   <div>
     <form class="form" action="${site.forms.broker}" method="post" novalidate data-validate data-success="broker-success">
       ${formTop}${errors}
@@ -198,19 +220,19 @@ ${pageHero(r, { crumbs: [["Brokers", "brokers/"]], eyebrow: "Brokers & introduce
         ${field({ id: "broker_message", label: "Anything else we should know", type: "textarea", full: true, optional: true })}
         ${consentBox("broker_confirm", "I confirm that I am a professional introducer and that the cases I introduce will be for business or investment purposes.", "Please confirm to continue.")}
       </fieldset>
-      ${honeypot}
-      <div class="form__actions">${privacy(r, "We'll use these details to manage your registration.")}<button class="btn" type="submit">Register</button></div>
+      ${honeypot}<input type="hidden" name="form_type" value="broker_registration">
+      <div class="form__actions">${privacy(r, "We'll use these details to manage your registration and your broker portal account.")}<button class="btn" type="submit">Register</button></div>
     </form>
-    <div class="form-success" id="broker-success" hidden><h2>Thank you.</h2><p>Your registration has been received. A member of our team will be in touch shortly.</p></div>
+    <div class="form-success" id="broker-success" hidden><h2>Thank you.</h2><p>Your registration has been received. We'll check your firm's details and, once approved, email you an invitation to set up your broker portal login.</p></div>
     ${complianceBlock()}
   </div>
 </div></section>
-<section class="section"><div class="container grid-2">
+<section class="section alt"><div class="container grid-2">
   <div><p class="eyebrow">Key contacts</p><h2>Who you'll speak to.</h2>${PREVIEW ? `<p class="mt-m"><span class="tag">Placeholder</span></p>` : ""}</div>
   <div>${brokerContacts.map((c) => `<div class="contact-block"><h3>${esc(c.name)}</h3><p class="person__role">${esc(c.role)}</p><p class="small mb-0">${esc(c.phone)}<br>${esc(c.email)}</p></div>`).join("")}
     <div class="contact-block"><h3>Broker enquiries</h3><p class="contact-line">${icon("mail")}<span><a href="mailto:${site.brokerEmail.display}">${site.brokerEmail.display}</a></span></p><p class="contact-line mb-0">${icon("phone")}<span>${phoneLink()}</span></p></div></div>
 </div></section>
-<section class="section--tight alt" id="criteria-sheet"><div class="container narrow"><div class="downloads">
+<section class="section--tight" id="criteria-sheet"><div class="container narrow"><div class="downloads">
   <div class="download">${icon("doc", "doc")}<div><h3>Lending criteria sheet</h3><p>A one-page summary of our products and criteria for introducers. PDF${PREVIEW ? ` <span class="tbc">placeholder</span>` : ""}</p></div><a class="btn btn--outline btn--sm" href="${r("assets/docs/phoenix-capital-criteria-sheet.pdf")}" download>Download</a></div>
 </div></div></section>
 ${ctaBand(r, { title: "Have a case to discuss?", lead: "Send us the essentials and we'll come back to you with a clear view." })}`,
