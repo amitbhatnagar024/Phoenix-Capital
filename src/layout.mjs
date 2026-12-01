@@ -124,7 +124,7 @@ const footer = (r) => `
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="${r("")}" aria-label="Phoenix Capital, home"><img src="${r(site.logo.src)}" width="631" height="218" alt="" style="height:64px;width:auto"></a>
+        <a href="${r("")}" aria-label="Phoenix Capital, home"><img src="${r(site.logo.src)}" width="631" height="234" alt="" style="height:68px;width:auto"></a>
         <p>Short-term, business-purpose property finance from a direct, decision-making lender.</p>
         <p><a class="btn btn--sm" href="${r("contact/")}">Submit an Enquiry</a></p>
       </div>

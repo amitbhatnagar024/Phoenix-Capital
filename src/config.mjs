@@ -21,7 +21,7 @@ export const site = {
   hours: base.hours,
   responseTime: base.responseTime,
   redemptionTurnaround: "[X] working days",
-  logo: { src: "assets/img/brand/phoenix-logo-dark-bg.svg", width: 631, height: 218 },
+  logo: { src: "assets/img/brand/phoenix-logo-dark-bg.svg", width: 631, height: 234 },
   emblem: "assets/img/brand/phoenix-mark.svg",
   // Odoo (Odoo.sh) address, e.g. "https://portal.phoenix-capital.uk". Leave "" until the portal is live:
   // the Broker login button then points to the broker portal section, and the broker form stays in demo mode.
