@@ -529,3 +529,13 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
 .portal-card__code b { display: flex; align-items: center; height: 44px; padding: 0 16px; border: 1px solid var(--gold); background: var(--bg-2); color: var(--gold); letter-spacing: .3em; font-weight: 500; }
 .portal-card p { margin: 18px 0 0; font-size: .85rem; color: var(--grey); }
 @media (max-width: 860px) { .portal-card { margin-top: 36px; } }
+
+/* Watermark v2: stronger and placed where it can be seen */
+.hero::before, .page-hero::before { opacity: .11; }
+.hero::before { left: -3vw; top: 14%; bottom: auto; width: min(52vw, 760px); }
+.page-hero::before { right: -2vw; width: min(50vw, 680px); }
+.page-hero--image::before { left: -4vw; bottom: auto; top: 50%; transform: translateY(-42%); width: min(46vw, 640px); }
+@media (max-width: 860px) {
+  .hero::before { width: 115vw; left: -20vw; top: 6%; opacity: .09; }
+  .page-hero::before, .page-hero--image::before { display: block; width: 105vw; left: auto; right: -35vw; top: 50%; bottom: auto; transform: translateY(-50%); opacity: .08; }
+}
