@@ -16,7 +16,7 @@ async def main():
         page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errs.append(str(e)))
         for path in paths:
-            await page.goto(f"http://localhost:8765/{path}", wait_until="networkidle")
+            await page.goto(f"http://localhost:8766/{path}", wait_until="networkidle")
             # reveal everything for a static capture
             await page.evaluate("""() => { document.querySelectorAll('[data-reveal]').forEach(e => e.classList.add('is-in')); }""")
             if os.environ.get("CONSENT") != "keep":

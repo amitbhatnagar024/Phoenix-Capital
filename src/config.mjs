@@ -1,447 +1,202 @@
 // ============================================================================
-// Phoenix Capital — site content & settings
-// Edit this file to change placeholders, products, articles and contacts,
-// then run `node build.mjs` to regenerate the site in /dist.
-// Anything in [square brackets] is a placeholder to be confirmed before launch.
+// Phoenix Accountancy — site content & settings
+// Edit here, then run `node build.mjs` (or `PREVIEW=1 node build.mjs` for a preview copy).
+// Anything with verified: false, or written in [square brackets], must be confirmed before launch.
 // ============================================================================
 
 export const site = {
-  name: "Phoenix Capital",
-  domain: "https://phoenix-capital.uk",
+  name: "Phoenix Accountancy",
+  domain: "https://www.phoenix-accountancy.co.uk",
   legalEntity: "Phoenix Accountancy Service Ltd",
   companyNumber: "08778431",
   registeredOffice: { street: "21 Heath Drive", locality: "Romford", region: "Essex", postcode: "RM2 5QH", country: "GB" },
-  // Logo supplied by Phoenix Capital (vector, converted from the original PDF without changes).
-  logo: { src: "assets/img/brand/phoenix-capital-logo.svg", width: 631, height: 218 },
-  phone: "[020 XXXX XXXX]",
-  phoneHref: "", // e.g. "+442000000000" — leave empty while the number is a placeholder
-  email: "enquiries@phoenix-capital.uk", // confirm mailbox exists
-  brokerEmail: "brokers@phoenix-capital.uk", // confirm mailbox exists
+  city: "London, United Kingdom",
+  // Contact details shown in the design reference — confirm before launch, then set verified: true.
+  phone: { display: "+44 20 3695 0670", href: "+442036950670", verified: false },
+  email: { display: "info@phoenix-accountancy.co.uk", verified: false },
   hours: "[Monday to Friday, 9.00am to 5.30pm]",
-  responseTime: "[X] business hours",
-  amlLine: "[Registered with the FCA for anti-money laundering purposes only, FRN XXXXXX]",
+  // Logo supplied by the client (Phoenix-Capital.svg). The dark-background version changes only the
+  // black tagline to ivory so it stays legible on the near-black site; the original is phoenix-logo.svg.
+  logo: { src: "assets/img/brand/phoenix-logo-dark-bg.svg", width: 631, height: 218 },
+  emblem: "assets/img/brand/phoenix-mark.svg", // ribbon "e" and dot from the logo, for small uses
+  // Integrations — leave empty until approved destinations are supplied.
+  portalUrl: "",            // e.g. "https://phoenixaccountancy.portal.example.com"
+  bookingUrl: "",           // e.g. a Calendly / Microsoft Bookings page
+  forms: { consultation: "#", referral: "#", team: "#" }, // form handler / CRM endpoints; "#" = demo
+  professionalLine: "[Professional body membership, e.g. 'Member of [body]', to be confirmed]",
+  amlLine: "[Supervised for anti-money laundering purposes by [supervisory body], to be confirmed]",
+  piiLine: "[Professional indemnity insurance details available on request, to be confirmed]",
   icoLine: "ICO registration: [number]",
-  // Form endpoints. Leave as "#" for demo mode (shows the success message without sending).
-  // Point these at your form handler (e.g. Formspree, Basin, your CRM webhook or a serverless function).
-  enquiryEndpoint: "#",
-  brokerEndpoint: "#",
-  mapEmbedSrc: "https://www.openstreetmap.org/export/embed.html?bbox=0.1940%2C51.5780%2C0.2140%2C51.5900&layer=mapnik",
-  mapLink: "https://www.openstreetmap.org/search?query=RM2%205QH",
 };
 
-// Headline lending terms — PLACEHOLDERS. Shown in the home page strip and lending overview.
-export const keyTerms = [
-  { label: "Loan size", value: "£[X] – £[Y]" },
-  { label: "Loan to value", value: "Up to <b>[X]%</b>" },
-  { label: "Terms", value: "[X] – [Y] months" },
-  { label: "Decision in", value: "<b>[X]</b> hours" },
+export const nav = [
+  { label: "Accounting", href: "accounting/" },
+  { label: "Tax Advisory", href: "tax-advisory/" },
+  { label: "Business Support", href: "business-support/" },
+  { label: "About", href: "about/" },
+  { label: "Resources", href: "resources/" },
+  { label: "Contact", href: "contact/" },
 ];
 
-export const compliance = {
-  businessPurpose:
-    "Phoenix Capital provides loans for business and investment purposes only. Our loans are not regulated by the Financial Conduct Authority. We do not lend on properties that are, or will be, occupied by the borrower or a member of their family.",
-  consent:
-    "I confirm this loan is for business or investment purposes and the property will not be occupied by me or a member of my family.",
-  risk:
-    "All loans are subject to status, valuation and underwriting. Your property may be repossessed if you do not keep up repayments on a loan secured on it.",
-  legalLine:
-    "Phoenix Capital is a trading name of Phoenix Accountancy Service Ltd. Registered in England and Wales, company number 08778431. Registered office: 21 Heath Drive, Romford, Essex, RM2 5QH.",
-};
-
-// ---------------------------------------------------------------------------
-// Lending products. Add, remove or reorder freely; pages and menus follow.
-// ---------------------------------------------------------------------------
-const commonCriteria = (overrides = {}) => ({
-  "Loan size": "£[X] – £[Y]",
-  "Maximum loan to value": "Up to [X]% of open market value",
-  "Term": "[X] – [Y] months",
-  "Interest": "From [X]% per month; retained, rolled up or serviced",
-  "Arrangement fee": "[X]% of the gross loan",
-  "Exit fee": "[None / X%]",
-  "Charge": "[First charge; second charge considered]",
-  "Borrowers": "[Individuals, limited companies, LLPs and SPVs, UK and overseas]",
-  "Geography": "[England and Wales]",
-  "Valuation": "RICS valuation from our approved panel",
-  ...overrides,
-});
-
-export const products = [
-  {
-    slug: "bridging-finance",
-    image2: "period-door",
-    name: "Bridging Finance",
-    icon: "bridging",
-    short: "Short-term loans secured on property, to bridge a purchase, a refinance or a timing gap.",
-    seoTitle: "Bridging Finance UK | Unregulated Bridging Loans | Phoenix Capital",
-    seoDesc: "Short-term, business-purpose bridging finance from a direct UK lender. Unregulated bridging loans for investors, landlords and companies, with clear terms and quick decisions.",
-    lead: "Short-term capital secured on property, arranged quickly and repaid from a clear exit.",
-    image: "townhouse-terrace",
-    strip: [
-      { label: "Loan size", value: "£[X] – £[Y]" },
-      { label: "Loan to value", value: "Up to <b>[X]%</b>" },
-      { label: "Term", value: "[X] – [Y] months" },
-      { label: "Rates from", value: "<b>[X]%</b> pm" },
-    ],
-    what: [
-      "A bridging loan provides funds against property for a short period, typically while a longer-term arrangement is put in place or an asset is sold.",
-      "We lend on residential investment, commercial and mixed-use property, and on land in some cases. Each loan is assessed on the strength of the security and a realistic route to repayment.",
-    ],
-    uses: [
-      "Purchasing an investment property before a sale or refinance completes",
-      "Securing a below-market or time-sensitive opportunity",
-      "Refinancing an existing short-term loan approaching maturity",
-      "Raising capital against an unencumbered asset for a business purpose",
-      "Breaking a chain on an investment purchase",
-    ],
-    criteria: commonCriteria(),
-    faqs: [
-      ["How quickly can a bridging loan complete?", "Timescales depend mainly on the valuation and the legal work. We aim to issue terms within [X] hours of a complete enquiry and work alongside your solicitors and valuer to keep matters moving."],
-      ["What exit strategies do you accept?", "Most commonly a sale of the property or a refinance onto a longer-term facility. We will want to understand the exit at the outset, together with any evidence that supports it."],
-      ["Can interest be rolled up?", "Yes. Interest can be retained from the advance, rolled up and repaid at redemption, or serviced monthly, depending on the case."],
-      ["Do you lend on properties I will live in?", "No. We lend for business and investment purposes only, and do not lend on property that is, or will be, occupied by the borrower or a member of their family."],
-    ],
-  },
-  {
-    slug: "refurbishment-finance",
-    image2: "townhouse-terrace",
-    name: "Refurbishment Finance",
-    icon: "refurbishment",
-    short: "Funding for light and heavy works, with staged drawdowns released as the project progresses.",
-    seoTitle: "Refurbishment Finance | Light & Heavy Refurb Loans | Phoenix Capital",
-    seoDesc: "Refurbishment finance for property investors and developers. Light and heavy refurbishment loans with staged drawdowns from a direct, decision-making lender.",
-    lead: "Capital for the purchase and the works, structured around a schedule you can deliver.",
-    image: "townhouse-refurbishment",
-    strip: [
-      { label: "Loan size", value: "£[X] – £[Y]" },
-      { label: "Day-one LTV", value: "Up to <b>[X]%</b>" },
-      { label: "Works funded", value: "Up to <b>[X]%</b>" },
-      { label: "Term", value: "[X] – [Y] months" },
-    ],
-    what: [
-      "Refurbishment finance funds the acquisition or refinance of a property together with the cost of improving it. The loan is assessed against both the current value and the value once works are complete.",
-      "We consider cosmetic projects as well as structural works, conversions and changes of use. Works funding is released in stages, verified by a monitoring surveyor where appropriate.",
-    ],
-    uses: [
-      "Modernising a dated or uninhabitable property for letting or sale",
-      "Converting a house into flats or a house in multiple occupation",
-      "Change of use, for example from commercial to residential",
-      "Extending or reconfiguring a property to add value",
-    ],
-    criteria: commonCriteria({
-      "Maximum loan to value": "Up to [X]% of current value; up to [X]% of gross development value",
-      "Works funding": "Up to [X]% of costs, released in arrears in stages",
-      "Monitoring": "[Independent monitoring surveyor on heavier schemes]",
-    }),
-    faqs: [
-      ["What is the difference between light and heavy refurbishment?", "Light refurbishment usually means cosmetic work that does not require planning permission or structural alteration. Heavy refurbishment involves structural change, planning consent or building regulations sign-off. We fund both."],
-      ["How are works funds released?", "In stages against an agreed schedule of works. Each drawdown follows an inspection confirming progress."],
-      ["Do I need prior experience?", "Experience helps, particularly on heavier schemes, but it is not a fixed requirement. We look at the project, the team you have in place and the exit."],
-    ],
-  },
-  {
-    slug: "development-finance",
-    image2: "canary-wharf",
-    name: "Development Finance",
-    icon: "development",
-    short: "Ground-up and conversion finance for residential and mixed-use schemes, drawn as you build.",
-    seoTitle: "Development Finance Lender UK | Property Development Loans | Phoenix Capital",
-    seoDesc: "Development finance for ground-up builds and conversions. A UK development finance lender offering staged funding, experienced underwriting and clear terms.",
-    lead: "Staged funding for ground-up schemes and conversions, from site purchase to practical completion.",
-    image: "development-golden-hour",
-    strip: [
-      { label: "Facility size", value: "£[X] – £[Y]" },
-      { label: "Loan to GDV", value: "Up to <b>[X]%</b>" },
-      { label: "Loan to cost", value: "Up to <b>[X]%</b>" },
-      { label: "Term", value: "[X] – [Y] months" },
-    ],
-    what: [
-      "Development finance provides funds for land acquisition and construction, drawn in stages as the build progresses. Facilities are sized against the gross development value and total costs of the scheme.",
-      "We work with developers on residential, mixed-use and conversion schemes, and take a practical view of programme, contingency and the route to exit through sales or refinance.",
-    ],
-    uses: [
-      "Ground-up residential schemes, from a single house to small blocks",
-      "Conversions of commercial buildings to residential use",
-      "Mixed-use schemes with commercial space at ground floor",
-      "Completing a stalled scheme or refinancing another lender",
-    ],
-    criteria: commonCriteria({
-      "Loan size": "£[X] – £[Y] facility",
-      "Maximum loan to value": "Up to [X]% of gross development value; up to [X]% of total costs",
-      "Planning": "Full planning consent or permitted development in place",
-      "Monitoring": "Independent monitoring surveyor throughout",
-    }),
-    faqs: [
-      ["What information do you need to assess a scheme?", "A development appraisal, planning documents, a cost plan, the build programme and details of the professional team. A summary of your track record is also helpful."],
-      ["Do you fund land without planning?", "Our development facilities require planning consent. We may consider a bridging loan to acquire a site while planning is pursued, on its merits."],
-      ["How is interest handled during the build?", "Interest is normally rolled up or retained so that the project is not burdened with monthly payments during construction."],
-    ],
-  },
-  {
-    slug: "auction-finance",
-    image2: "townhouse-terrace",
-    name: "Auction Finance",
-    icon: "auction",
-    short: "Finance arranged to meet auction completion deadlines, with terms agreed before the hammer falls.",
-    seoTitle: "Auction Finance | Fast Property Auction Bridging Loans | Phoenix Capital",
-    seoDesc: "Auction finance for property investors who need certainty before bidding. Short-term, business-purpose loans arranged to meet auction completion deadlines.",
-    lead: "Certainty before you bid, and funds in place to complete within the auction timetable.",
-    image: "period-door",
-    strip: [
-      { label: "Loan size", value: "£[X] – £[Y]" },
-      { label: "Loan to value", value: "Up to <b>[X]%</b>" },
-      { label: "Term", value: "[X] – [Y] months" },
-      { label: "Decision in", value: "<b>[X]</b> hours" },
-    ],
-    what: [
-      "Auction purchases usually require completion within a fixed period after exchange, commonly 28 days at a traditional auction. Auction finance is a bridging loan arranged with that timetable in mind.",
-      "The most effective approach is to speak to us before the auction. We can review the legal pack, agree indicative terms and arrange a valuation so that funds are ready when you need them.",
-    ],
-    uses: [
-      "Purchasing a lot at a traditional or modern method auction",
-      "Acquiring properties unsuitable for conventional lending at the time of purchase",
-      "Funding a purchase that will be refurbished and refinanced",
-    ],
-    criteria: commonCriteria({ "Pre-auction review": "Legal pack review and indicative terms before bidding" }),
-    faqs: [
-      ["When should I contact you?", "Ideally once you have identified a lot and before the auction day. Early contact gives time to review the legal pack and instruct a valuation."],
-      ["Can you help after I have already bought?", "Yes, provided there is enough time remaining before completion. Contact us as soon as possible after exchange."],
-      ["Will you lend on properties that need work?", "Often, yes. Many auction lots need refurbishment; we look at the property's value as it stands and the plan for it."],
-    ],
-  },
-  {
-    slug: "commercial-bridging",
-    image2: "office-day",
-    name: "Commercial Bridging",
-    icon: "commercial",
-    short: "Short-term loans against offices, retail, industrial and mixed-use property.",
-    seoTitle: "Commercial Bridging Loans | Semi-Commercial Bridging | Phoenix Capital",
-    seoDesc: "Commercial bridging loans against offices, retail, industrial and mixed-use property. Business-purpose finance from a direct UK lender with experienced underwriting.",
-    lead: "Short-term finance secured on commercial and semi-commercial property, assessed on its merits.",
-    image: "commercial-glass",
-    strip: [
-      { label: "Loan size", value: "£[X] – £[Y]" },
-      { label: "Loan to value", value: "Up to <b>[X]%</b>" },
-      { label: "Term", value: "[X] – [Y] months" },
-      { label: "Rates from", value: "<b>[X]%</b> pm" },
-    ],
-    what: [
-      "Commercial bridging provides short-term funding against property used for business, including offices, shops, industrial units and buildings with a mix of commercial and residential space.",
-      "We consider vacant and income-producing assets, and we take time to understand the tenancy position, the condition of the building and the strategy for the property.",
-    ],
-    uses: [
-      "Acquiring a commercial property ahead of a longer-term facility",
-      "Re-letting or repositioning a vacant or under-let asset",
-      "Refinancing to release capital for a business purpose",
-      "Purchasing a mixed-use building with flats above a shop or office",
-    ],
-    criteria: commonCriteria({ "Security": "[Offices, retail, industrial, leisure and mixed-use]" }),
-    faqs: [
-      ["Do you lend on vacant commercial property?", "Yes, subject to the property, its location and a credible plan to let, sell or refinance."],
-      ["Is a semi-commercial property treated as commercial?", "We assess mixed-use buildings as a whole, taking account of both the commercial and residential elements."],
-      ["What exit routes are typical?", "A sale, or a refinance onto a commercial mortgage once the property is let or stabilised."],
-    ],
-  },
-  {
-    slug: "business-loans",
-    image2: "commercial-glass",
-    name: "Business Loans",
-    icon: "business",
-    short: "Secured funding for working capital, acquisitions and growth, backed by property.",
-    seoTitle: "Secured Business Loans | Property-Backed Business Finance | Phoenix Capital",
-    seoDesc: "Secured business loans for UK companies and SMEs. Short-term, property-backed finance for working capital, acquisitions, tax liabilities and growth.",
-    lead: "Property-backed capital for businesses, arranged with the speed that commercial decisions require.",
-    image: "office-day",
-    strip: [
-      { label: "Loan size", value: "£[X] – £[Y]" },
-      { label: "Loan to value", value: "Up to <b>[X]%</b>" },
-      { label: "Term", value: "[X] – [Y] months" },
-      { label: "Decision in", value: "<b>[X]</b> hours" },
-    ],
-    what: [
-      "Our business loans are short-term facilities secured against property, used to fund a genuine business need. Security can be commercial or residential investment property owned by the business or its directors.",
-      "Because the loan is secured, we can often move faster and look at a wider range of situations than unsecured lenders, including businesses going through change.",
-    ],
-    uses: [
-      "Working capital and cash flow during a period of growth",
-      "Acquiring a business, a competitor or a key asset",
-      "Settling a tax liability or a time-critical commitment",
-      "Funding a management buy-out or a shareholder exit",
-    ],
-    criteria: commonCriteria({ "Purpose": "Any legitimate business purpose", "Security": "[Commercial or residential investment property]" }),
-    faqs: [
-      ["Can I use my home as security?", "We do not lend on property that is, or will be, occupied by the borrower or a member of their family. Security must be investment or commercial property."],
-      ["What will you need to see?", "Details of the business and the purpose of the loan, information about the security property and how the loan will be repaid."],
-      ["Can the business be loss-making?", "Each case is considered individually. We focus on the security and the strength of the repayment plan."],
-    ],
-  },
+export const values = [
+  { icon: "expertise", title: "Expertise", text: "Qualified advice drawn from years of work across many sectors." },
+  { icon: "integrity", title: "Integrity", text: "Straightforward, transparent guidance you can rely on." },
+  { icon: "proactive", title: "Proactive Advice", text: "We look ahead, so opportunities and deadlines never catch you out." },
+  { icon: "partnership", title: "Partnership", text: "We work alongside you, not simply for you." },
 ];
 
 // ---------------------------------------------------------------------------
-// Placeholder transactions — replace only with genuine, consented deals.
-// ---------------------------------------------------------------------------
-export const cases = [
-  { product: "Bridging Finance", location: "[Town], [County]", title: "[Transaction headline]", loan: "£[X]", ltv: "[X]%", term: "[X] months", purpose: "[Purpose]", image: "townhouse-terrace" },
-  { product: "Refurbishment Finance", location: "[Town], [County]", title: "[Transaction headline]", loan: "£[X]", ltv: "[X]%", term: "[X] months", purpose: "[Purpose]", image: "townhouse-refurbishment" },
-  { product: "Development Finance", location: "[Town], [County]", title: "[Transaction headline]", loan: "£[X]", ltv: "[X]%", term: "[X] months", purpose: "[Purpose]", image: "development-golden-hour" },
-];
-
-export const testimonials = [
-  { quote: "[Genuine client testimonial to be inserted. Use only real, attributable quotes published with written permission.]", by: "[Name], [Role], [Company]" },
-  { quote: "[Genuine broker testimonial to be inserted. Use only real, attributable quotes published with written permission.]", by: "[Name], [Role], [Firm]" },
-  { quote: "[Genuine client testimonial to be inserted. Use only real, attributable quotes published with written permission.]", by: "[Name], [Role], [Company]" },
-];
-
-export const team = [
-  { name: "[Name]", role: "[Managing Director]" },
-  { name: "[Name]", role: "[Head of Lending]" },
-  { name: "[Name]", role: "[Credit Director]" },
-  { name: "[Name]", role: "[Senior Underwriter]" },
-  { name: "[Name]", role: "[Business Development Director]" },
-  { name: "[Name]", role: "[Operations Manager]" },
-];
-
-export const brokerContacts = [
-  { name: "[Name]", role: "[Business Development Director]", phone: "[07XXX XXXXXX]", email: "[name]@phoenix-capital.uk" },
-  { name: "[Name]", role: "[Head of Lending]", phone: "[07XXX XXXXXX]", email: "[name]@phoenix-capital.uk" },
-];
-
-// ---------------------------------------------------------------------------
-// Insights. Body is simple HTML. Dates are ISO (YYYY-MM-DD).
-// ---------------------------------------------------------------------------
-export const insightCategories = ["Bridging", "Development", "Auction", "Broker guides"];
-
-export const articles = [
-  {
-    slug: "the-exit-comes-first",
-    title: "The exit comes first: how we assess a bridging loan",
-    category: "Bridging",
-    date: "2026-11-10",
-    read: 4,
-    image: "townhouse-terrace",
-    excerpt: "Every short-term loan is defined by how it ends. Why the exit sits at the centre of our underwriting, and how to present it well.",
-    body: `
-<p>A bridging loan is, by design, temporary. It exists to carry a borrower from one position to another: from purchase to sale, from acquisition to refinance, from opportunity to stability. For that reason the first question we ask is not how much is needed, but how the loan will be repaid.</p>
-<h2>What a credible exit looks like</h2>
-<p>The two most common exits are a sale of the property and a refinance onto a longer-term facility. Both can be entirely sound. What distinguishes a strong proposal is evidence that the exit is realistic within the term requested.</p>
-<ul>
-<li>For a sale, comparable evidence that supports the expected price, and a sensible view on how long a sale might take.</li>
-<li>For a refinance, an understanding of the criteria the refinancing lender is likely to apply, including rental cover where relevant.</li>
-<li>For a project, a programme that allows for the time works genuinely take, with some margin.</li>
-</ul>
-<h2>Building in time</h2>
-<p>Most difficulties in short-term lending arise not from a failed plan but from a delayed one. Planning decisions, contractor availability and conveyancing timescales all vary. We would rather agree a term with headroom at the outset than see a borrower under pressure as the loan approaches maturity.</p>
-<h2>Why it matters to you</h2>
-<p>A clearly evidenced exit allows us to decide quickly and with confidence. It also protects the borrower: a loan sized and termed around a realistic plan is a loan that is far more likely to end well.</p>
-<blockquote>The question is not only whether a deal works on day one, but whether it still works on the last day of the term.</blockquote>
-<p>If you are considering a bridging loan, we are happy to discuss the exit early, before an application is made.</p>`,
-  },
-  {
-    slug: "light-or-heavy-refurbishment",
-    title: "Light or heavy: understanding refurbishment finance",
-    category: "Bridging",
-    date: "2026-10-27",
-    read: 4,
-    image: "townhouse-refurbishment",
-    excerpt: "The distinction between light and heavy works shapes how a refurbishment loan is structured. A plain guide to the difference.",
-    body: `
-<p>Refurbishment finance funds the purchase or refinance of a property together with the cost of improving it. How the facility is structured depends largely on the nature of the works.</p>
-<h2>Light refurbishment</h2>
-<p>Light works are generally cosmetic: new kitchens and bathrooms, redecoration, flooring, and replacement windows. They typically do not require planning permission or structural alteration, and can often be completed within a few months.</p>
-<h2>Heavy refurbishment</h2>
-<p>Heavy works involve structural change, extensions, reconfiguration, conversions or a change of use. They may require planning consent and building regulations approval, and they carry more programme risk. Funding is usually released in stages, after inspection.</p>
-<h2>What we look at</h2>
-<ul>
-<li>A schedule of works with realistic costs and a contingency.</li>
-<li>The team delivering the project, and their relevant experience.</li>
-<li>The expected value on completion, supported by comparable evidence.</li>
-<li>The exit: sale, or a refinance onto a term facility.</li>
-</ul>
-<p>Whether a scheme is light or heavy, a clear plan shortens the path to a decision.</p>`,
-  },
-  {
-    slug: "preparing-a-development-appraisal",
-    title: "Funding a development: preparing a credible appraisal",
-    category: "Development",
-    date: "2026-10-08",
-    read: 5,
-    image: "development-golden-hour",
-    excerpt: "A considered appraisal is the foundation of any development facility. What we expect to see, and the assumptions we test.",
-    body: `
-<p>A development appraisal is the single most important document in a funding request. It sets out what the scheme will cost, what it will be worth and how much margin there is between the two.</p>
-<h2>The core elements</h2>
-<ul>
-<li><strong>Gross development value.</strong> The expected value of the completed scheme, supported by comparable sales or a valuer's opinion.</li>
-<li><strong>Land and acquisition costs.</strong> Including stamp duty, legal and agency fees.</li>
-<li><strong>Build costs.</strong> Ideally from a quantity surveyor or a priced tender, with a contingency.</li>
-<li><strong>Professional fees and finance costs.</strong> Often underestimated in early drafts.</li>
-<li><strong>Programme.</strong> Construction time plus a realistic sales or refinance period.</li>
-</ul>
-<h2>The assumptions we test</h2>
-<p>We look carefully at values, costs and time. Small changes in any of the three can have a significant effect on profit. A scheme that remains viable under modest stress is one we can support with confidence.</p>
-<h2>Presenting the team</h2>
-<p>Alongside the numbers, we want to understand who is delivering the project: the developer's track record, the contractor and the professional team. Experience is valuable, but so is a well-chosen team around a less experienced developer.</p>
-<p>We welcome early conversations on schemes at the appraisal stage.</p>`,
-  },
-  {
-    slug: "auction-finance-timetable",
-    title: "Buying at auction: a timetable for finance",
-    category: "Auction",
-    date: "2026-09-22",
-    read: 3,
-    image: "period-door",
-    excerpt: "Auction purchases run to a fixed clock. A practical sequence for arranging finance before and after the hammer falls.",
-    body: `
-<p>At a traditional property auction, the fall of the hammer creates a binding contract. Completion usually follows within a fixed period, commonly 28 days. Finance needs to be ready within that window.</p>
-<h2>Before the auction</h2>
-<ul>
-<li>Speak to your lender once you have shortlisted a lot.</li>
-<li>Share the legal pack so that title and special conditions can be reviewed.</li>
-<li>Agree indicative terms and, where possible, instruct a valuation.</li>
-<li>Have your solicitor review the pack and be ready to act.</li>
-</ul>
-<h2>After the auction</h2>
-<p>Confirm the purchase with your lender straight away. With the groundwork done, the remaining steps are largely legal, and the time to completion can be used productively rather than anxiously.</p>
-<h2>Modern method auctions</h2>
-<p>Some auctions operate on a reservation basis with a longer period to exchange and complete. The same principle applies: arrange finance early, and read the terms of sale carefully.</p>`,
-  },
-  {
-    slug: "packaging-a-case",
-    title: "Packaging a case: what helps us decide quickly",
-    category: "Broker guides",
-    date: "2026-09-04",
-    read: 3,
-    image: "office-day",
-    excerpt: "For introducers: the information that allows us to issue terms promptly, and the questions we are most likely to ask.",
-    body: `
-<p>We aim to give brokers a clear answer early. The fastest decisions come from enquiries that set out the essentials in one place.</p>
-<h2>The essentials</h2>
-<ul>
-<li>The borrower: individual or company, experience and any adverse history.</li>
-<li>The security: address, type, tenure, condition and estimated value.</li>
-<li>The loan: amount, term and purpose.</li>
-<li>The exit: how and when the loan will be repaid, with supporting evidence.</li>
-</ul>
-<h2>Questions we often ask</h2>
-<p>Where is the deposit or contribution coming from? Is there existing borrowing on the property? Are there works planned, and who will carry them out? Answering these at the outset saves a round of correspondence.</p>
-<h2>Working together</h2>
-<p>Every case has a named contact at Phoenix Capital, and we keep introducers informed at each stage. Your client relationship is respected throughout.</p>`,
-  },
-];
-
-// ---------------------------------------------------------------------------
-// Stock photography — free to use under the Unsplash License (no Unsplash+ images).
-// Photos load from Unsplash's image CDN. To self-host them instead (recommended
-// for production), run `python3 tools/fetch_photos.py` and rebuild: any photo
-// found in assets/img/photo/stock/ is then served from your own server.
-// If a remote photo cannot load, the original placeholder is shown instead.
+// Photography — free to use under the Unsplash License (no Unsplash+ images).
+// Self-host before launch with `python3 tools/fetch_photos.py`.
 // ---------------------------------------------------------------------------
 export const photos = {
-  "hero-city-day": { id: "photo-1514557718210-26e452f8fab0", page: "https://unsplash.com/photos/shard-and-30-st-mary-axe-ON6Xw8XEUQ8", alt: "The Shard and 30 St Mary Axe on the London skyline" },
-  "canary-wharf": { id: "photo-1626289296186-bb511ef4285b", page: "https://unsplash.com/photos/O-J600qm45U", alt: "Canary Wharf across the water in daylight" },
-  "townhouse-terrace": { id: "photo-1787047049857-1ed45e801f71", page: "https://unsplash.com/photos/white-victorian-townhouses-with-iron-balconies-FQtg6OeYa4o", alt: "A row of white Victorian townhouses with black iron balconies" },
-  "townhouse-refurbishment": { id: "photo-1635961134620-5da36ab4ad72", page: "https://unsplash.com/photos/a-red-building-with-scaffolding-around-it-hJ1G1KJpe0w", alt: "A brick building wrapped in scaffolding during refurbishment" },
-  "development-golden-hour": { id: "photo-1535732759880-bbd5c7265e3f", page: "https://unsplash.com/photos/low-angle-photography-of-gray-tower-crane-ESZRBtkQ_f8", alt: "A tower crane over a building site at golden hour" },
-  "period-door": { id: "photo-1732721176814-c0bc82db3971", page: "https://unsplash.com/photos/a-red-brick-house-with-white-windows-and-a-black-door-Hw67HuisCtU", alt: "A red brick period house with white windows and a black front door" },
-  "commercial-glass": { id: "photo-1576731753569-3e93a228048c", page: "https://unsplash.com/photos/modern-glass-office-building-corner-nBRHY7YZ3M0", alt: "The corner of a modern glass office building against a blue sky" },
-  "office-day": { id: "photo-1523477593243-78bbf626fd3b", page: "https://unsplash.com/photos/architectural-photography-of-glass-building-T0iFfJw-rB0", alt: "A glazed office facade in daylight" },
+  "st-pauls-night": { id: "photo-1622638631687-9032e3e3e7fd", alt: "St Paul's Cathedral illuminated against the night sky", page: "https://unsplash.com/photos/J9K2Kw7LpPM" },
+  "st-pauls-dome": { id: "photo-1659468296252-24412d971122", alt: "The dome of St Paul's Cathedral lit at night", page: "https://unsplash.com/photos/kqtrA_4Xscc" },
+  "city-dusk-dome": { id: "photo-1576241524648-6875c95e6fe8", alt: "The City of London at dusk with St Paul's Cathedral", page: "https://unsplash.com/photos/fWbLlMtMLZY" },
+  "ledger-desk": { id: "photo-1791220154254-88b0dd9188fe", alt: "An open ledger on a dark wooden desk", page: "https://unsplash.com/photos/G3J3-k5gOeg" },
+  "tax-forms": { id: "photo-1772588627354-ca3617853217", alt: "Tax forms with a calculator and pen", page: "https://unsplash.com/photos/S0II1AQa9GI" },
+  "city-skyline-dusk": { id: "photo-1654292541857-9d5a6d8f3ef3", alt: "The City of London skyline at dusk", page: "https://unsplash.com/photos/7jya7iDFGtY" },
+  "city-skyline-cloud": { id: "photo-1705265270259-9b947925d581", alt: "The City of London at night", page: "https://unsplash.com/photos/ZliDRHwPNWY" },
+  "city-aerial-night": { id: "photo-1514832510016-108f38c20162", alt: "London from above at night", page: "https://unsplash.com/photos/4NIpiAP3-2Q" },
+  "street-night": { id: "photo-1660233868899-f800885dca59", alt: "A London street at night", page: "https://unsplash.com/photos/m1LHQkjhlmk" },
+  "paperwork": { id: "photo-1778873750399-338b94f7feda", alt: "A hand completing a document beside a keyboard", page: "https://unsplash.com/photos/Ea9u3lvwcCg" },
 };
+
+// ---------------------------------------------------------------------------
+// Services
+// ---------------------------------------------------------------------------
+export const services = [
+  {
+    key: "accounting", slug: "accounting", name: "Accounting", icon: "ledger", image: "ledger-desk",
+    seoTitle: "Accountants in London | Annual Accounts & Bookkeeping | Phoenix Accountancy",
+    seoDesc: "Accounting services for London businesses and individuals: annual accounts, bookkeeping, management accounts, payroll and VAT returns, handled by Phoenix Accountancy.",
+    short: "Accurate accounts, bookkeeping and reporting that keep you compliant and in control.",
+    lead: "Accurate, timely accounts and reporting, so you always know where your business stands.",
+    who: ["Limited companies and their directors", "Sole traders and partnerships", "Start-ups preparing their first accounts", "Growing businesses that need clearer monthly figures", "Landlords and property investors"],
+    help: [
+      ["Annual accounts", "Statutory accounts prepared and filed with Companies House and HMRC on time."],
+      ["Bookkeeping", "Your records kept accurate and up to date, using cloud software or your existing system."],
+      ["Management accounts", "Monthly or quarterly reports that show performance, cash and trends."],
+      ["Payroll", "Payroll run correctly each pay period, with RTI submissions and pension duties handled."],
+      ["VAT returns", "Returns prepared and submitted digitally, with checks before every deadline."],
+      ["Cloud accounting set-up", "Moving you onto cloud software and training your team to use it well."],
+    ],
+    faqs: [
+      ["Can you take over from my current accountant?", "Yes. With your permission we contact your previous accountant for the information we need, and manage the handover so nothing is missed."],
+      ["Which accounting software do you work with?", "We work with the main cloud packages and can recommend the right one for your business. [Confirm the software Phoenix supports.]"],
+      ["How do I send you my records?", "Existing clients can upload documents securely through the client portal. Please avoid sending confidential documents by ordinary email."],
+      ["Do you offer fixed fees?", "We agree fees in advance once we understand the work involved, so there are no surprises. [Confirm Phoenix's fee approach.]"],
+    ],
+    downloads: ["year-end-checklist", "new-client-documents"],
+  },
+  {
+    key: "tax", slug: "tax-advisory", name: "Tax Advisory", icon: "tax", image: "tax-forms",
+    seoTitle: "Tax Advisers in London | Personal & Business Tax | Phoenix Accountancy",
+    seoDesc: "Practical tax advice and compliance from Phoenix Accountancy in London: corporation tax, Self Assessment, VAT, capital gains and tax planning for businesses and individuals.",
+    short: "Clear, practical tax advice and returns for businesses, directors and individuals.",
+    lead: "Practical tax advice that keeps you compliant and helps you plan with confidence.",
+    who: ["Company directors and shareholders", "Self-employed people and partners", "Landlords and property investors", "Individuals with more complex tax affairs", "Businesses registered, or registering, for VAT"],
+    help: [
+      ["Corporation tax", "Company tax returns prepared accurately, with reliefs and allowances properly considered."],
+      ["Self Assessment", "Personal tax returns completed and filed, with payments on account explained."],
+      ["Tax planning", "Advice on structuring income, profits and investments efficiently and within the rules."],
+      ["VAT advice", "Registration, schemes and the VAT treatment of specific transactions."],
+      ["Capital gains tax", "Calculations and reporting when you sell property, shares or business assets."],
+      ["HMRC enquiries", "Support and representation if HMRC asks questions about your returns."],
+    ],
+    faqs: [
+      ["When should I talk to you about tax planning?", "As early as possible, ideally before a transaction or the end of your tax year, when there is still time to act."],
+      ["Can you deal with HMRC for me?", "Yes. Once you authorise us as your agent, we can correspond with HMRC on your behalf."],
+      ["What do I need to provide for my tax return?", "It depends on your circumstances. Our Self Assessment checklist in the Resources section is a good starting point."],
+      ["Do you advise on Making Tax Digital?", "Yes. We can explain how Making Tax Digital applies to you and help you get the right software in place."],
+    ],
+    downloads: ["self-assessment-checklist", "new-client-documents"],
+  },
+  {
+    key: "business", slug: "business-support", name: "Business Support", icon: "growth", image: "city-skyline-dusk",
+    seoTitle: "Business Advisory & Support in London | Phoenix Accountancy",
+    seoDesc: "Business support from Phoenix Accountancy: company formation, cash-flow forecasting, business plans, funding preparation and ongoing financial guidance for growing businesses.",
+    short: "Guidance on starting, funding and growing your business, from people who know your numbers.",
+    lead: "Practical support to start, organise and grow your business, built on a clear view of your numbers.",
+    who: ["New businesses deciding how to set up", "Owners planning growth or investment", "Businesses preparing to raise finance", "Teams that need part-time finance leadership", "Owners planning a sale or succession"],
+    help: [
+      ["Company formation", "Advice on the right structure, then registration and the first steps after incorporation."],
+      ["Cash-flow forecasting", "Forecasts that show what is coming in and going out, so you can plan ahead."],
+      ["Business plans", "Clear, credible plans with financial projections for lenders, investors or your own use."],
+      ["Funding preparation", "Getting your figures and documents ready before you approach lenders or investors."],
+      ["Financial guidance", "Regular reviews of performance, pricing and costs, with clear actions."],
+      ["Company secretarial", "Confirmation statements, registers and Companies House filings kept in order."],
+    ],
+    faqs: [
+      ["Should I be a sole trader or a limited company?", "It depends on your income, plans and personal circumstances. We'll compare the options with you before you decide."],
+      ["Can you help me prepare for a meeting with my bank?", "Yes. We can prepare forecasts and supporting figures, and go through them with you beforehand."],
+      ["Do you work with businesses outside London?", "Yes. Much of our work can be done remotely, using secure document sharing and video calls. [Confirm.]"],
+    ],
+    downloads: ["starting-a-company-checklist", "cash-flow-template-guide"],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Team (Find the Right Team + About). Only publish approved names, photos and biographies.
+// ---------------------------------------------------------------------------
+export const team = [
+  { name: "Manish Shah", role: "Director", services: ["accounting", "tax", "business", "unsure"], bio: "[Approved biography to be supplied.]", email: "[email to be confirmed]", phoneRef: true },
+  { name: "[Name]", role: "[Accounts Manager]", services: ["accounting"], bio: "[Approved biography to be supplied.]", email: "[email to be confirmed]" },
+  { name: "[Name]", role: "[Tax Manager]", services: ["tax"], bio: "[Approved biography to be supplied.]", email: "[email to be confirmed]" },
+];
+
+// ---------------------------------------------------------------------------
+// Downloads (guides & checklists). Files live in src/static/assets/docs/.
+// ---------------------------------------------------------------------------
+export const downloads = [
+  { key: "year-end-checklist", title: "Year-end accounts checklist", topic: "Accounting", desc: "What to gather before your company's year end.", file: "assets/docs/year-end-accounts-checklist.pdf",
+    items: ["Bank statements for every business account, covering the full year", "Sales invoices and records of money owed to you at the year end", "Purchase invoices and bills you still owe at the year end", "Details of any assets bought or sold, with invoices", "Loan and finance agreements, with year-end balances", "Payroll summaries and pension contributions", "Stock and work-in-progress valuations, if relevant", "Details of any director's loan account transactions"] },
+  { key: "self-assessment-checklist", title: "Self Assessment documents checklist", topic: "Tax", desc: "The information we usually need to complete your tax return.", file: "assets/docs/self-assessment-checklist.pdf",
+    items: ["Your Unique Taxpayer Reference (UTR) and National Insurance number", "P60 or P45 from any employment, and P11D for benefits", "Self-employment income and expenses for the tax year", "Rental income and property expenses", "Bank and building society interest, and dividend vouchers", "Pension contributions and Gift Aid donations", "Details of any assets sold, with purchase and sale costs", "Any letters received from HMRC during the year"] },
+  { key: "starting-a-company-checklist", title: "Starting a limited company", topic: "Business", desc: "Key steps and decisions when you incorporate.", file: "assets/docs/starting-a-limited-company.pdf",
+    items: ["Choose a company name and check it is available", "Decide on directors, shareholders and share structure", "Agree a registered office address", "Register the company with Companies House", "Open a business bank account in the company's name", "Register for Corporation Tax, and for VAT and PAYE if needed", "Set up a bookkeeping system from day one", "Note your first filing and payment deadlines"] },
+  { key: "cash-flow-template-guide", title: "Cash-flow forecasting: a short guide", topic: "Business", desc: "How to build and use a simple 12-month forecast.", file: "assets/docs/cash-flow-forecasting-guide.pdf",
+    items: ["Start with your opening bank balance", "List expected receipts month by month, using realistic timing", "List all regular and one-off payments, including tax", "Calculate the monthly net movement and closing balance", "Highlight months where the balance falls below your comfort level", "Review and update the forecast against actual figures each month"] },
+  { key: "new-client-documents", title: "New client: what we need from you", topic: "Getting started", desc: "Identity and business documents for onboarding.", file: "assets/docs/new-client-documents.pdf",
+    items: ["Photo identification for each director or individual client", "Proof of address dated within the last three months", "Company registration number and registered office details", "Your previous accountant's contact details, if applicable", "Recent accounts and tax returns", "Access details for your accounting software, if you use one"] },
+];
+
+// ---------------------------------------------------------------------------
+// Insights (original drafts — review before publishing) and case studies (placeholders).
+// ---------------------------------------------------------------------------
+export const topics = ["Accounting", "Tax", "Business"];
+export const articles = [
+  { slug: "preparing-for-your-year-end", title: "Preparing for your company year end", topic: "Accounting", date: "2026-11-18", read: 4, image: "ledger-desk",
+    excerpt: "A little preparation before your year end makes the accounts quicker, cheaper and more useful. Here's where to start.",
+    body: `<p>Your company's year end is more than a date on a calendar. It's the point at which your accounts are drawn up, and the decisions you make in the weeks before it can affect both your figures and your tax.</p><h2>Get your records in order</h2><p>Reconcile your bank accounts, chase outstanding invoices and make sure purchase invoices are recorded. The cleaner your records, the faster your accounts can be prepared.</p><h2>Review assets and stock</h2><p>Note any equipment bought or sold during the year, and agree how stock or work in progress will be valued. These figures feed directly into your profit.</p><h2>Talk to us before, not after</h2><p>Timing can matter. A conversation before the year end gives us the chance to consider reliefs, the timing of expenditure and how profits are drawn.</p><p>Our year-end checklist, in the Resources section, lists the documents we usually need.</p>` },
+  { slug: "self-assessment-without-the-last-minute-rush", title: "Self Assessment without the last-minute rush", topic: "Tax", date: "2026-11-04", read: 3, image: "tax-forms",
+    excerpt: "The Self Assessment deadline arrives every year. A simple routine means you're never filing in a hurry.",
+    body: `<p>Many people leave their tax return until January. Starting earlier gives you time to find missing information, understand what you owe and plan for the payment.</p><h2>Gather information as you go</h2><p>Keep a folder, physical or digital, for P60s, interest statements, dividend vouchers and receipts. When the tax year ends, most of what you need is already in one place.</p><h2>Understand payments on account</h2><p>If your tax bill is above a certain level, HMRC may ask for advance payments towards next year's bill. Knowing this early helps you plan your cash.</p><h2>Let us check the detail</h2><p>We review your figures, claim the reliefs you're entitled to and file on your behalf, then explain what's due and when.</p>` },
+  { slug: "why-cash-flow-matters-more-than-profit", title: "Why cash flow can matter more than profit", topic: "Business", date: "2026-10-21", read: 4, image: "city-skyline-dusk",
+    excerpt: "Profitable businesses can still run short of cash. A forecast shows the gaps before they appear.",
+    body: `<p>Profit tells you whether your business makes money over a period. Cash flow tells you whether you can pay your bills on a given day. The two are often very different.</p><h2>Where the gap comes from</h2><p>Customers pay late, stock is bought in advance, and tax and loan repayments fall due on fixed dates. Each can leave a profitable business short of cash for a while.</p><h2>A simple forecast helps</h2><p>A 12-month forecast of money in and out highlights difficult months early, while there's still time to act: by chasing debts, timing purchases or arranging finance.</p><p>Our short cash-flow guide in the Resources section explains how to build one.</p>` },
+  { slug: "choosing-a-business-structure", title: "Sole trader or limited company?", topic: "Business", date: "2026-10-07", read: 5, image: "street-night",
+    excerpt: "The right structure depends on your income, plans and appetite for administration. The main points to weigh up.",
+    body: `<p>Choosing how to set up your business affects your tax, your paperwork and your personal liability. There is no single right answer, but there are clear questions to ask.</p><h2>Liability</h2><p>A limited company is a separate legal entity, which generally protects your personal assets. As a sole trader, you and the business are legally the same.</p><h2>Tax and administration</h2><p>Companies pay Corporation Tax and must file accounts and confirmation statements. Sole traders pay Income Tax through Self Assessment, with simpler reporting.</p><h2>Plans for the future</h2><p>If you expect to take on investors, grow quickly or sell the business, a company structure may be better suited.</p><p>We'll compare the options with figures based on your situation before you decide.</p>` },
+];
+
+export const caseStudies = [
+  { slug: "case-study-1", title: "[Approved case study title]", sector: "[Sector]", service: "Accounting", image: "ledger-desk" },
+  { slug: "case-study-2", title: "[Approved case study title]", sector: "[Sector]", service: "Tax Advisory", image: "tax-forms" },
+  { slug: "case-study-3", title: "[Approved case study title]", sector: "[Sector]", service: "Business Support", image: "city-skyline-dusk" },
+];
+
+export const generalFaqs = [
+  { group: "Working with us", items: [
+    ["How do I become a client?", "Book a consultation and we'll talk through what you need. If we're a good fit, we'll confirm the scope and fees in an engagement letter before we start."],
+    ["What will you need from me to get started?", "Identity documents, details of your business and your previous accountant's contact details. Our new client checklist sets this out."],
+    ["Can we meet in person?", "Yes. We're happy to meet in person or by video call, whichever suits you. [Confirm meeting arrangements.]"],
+  ]},
+  { group: "Documents and security", items: [
+    ["How do I share confidential documents?", "Please use the client portal. It's the secure way to send us statements, identity documents and records."],
+    ["Do you keep my information confidential?", "Yes. We treat client information as strictly confidential and handle it in line with data protection law. See our Privacy Policy."],
+  ]},
+  { group: "Fees", items: [
+    ["How are your fees set?", "We agree fees in advance once we understand the work involved. [Confirm Phoenix's fee approach.]"],
+  ]},
+];

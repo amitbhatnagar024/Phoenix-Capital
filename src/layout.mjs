@@ -1,294 +1,195 @@
-// Shared layout, components and icons for the Phoenix Capital site.
-import { site, compliance, products, photos } from "./config.mjs";
+// Shared layout, components and icons for Phoenix Accountancy.
 import { existsSync } from "node:fs";
-import { dirname as _dn, join as _join } from "node:path";
-import { fileURLToPath as _f2p } from "node:url";
-const STATIC = _join(_dn(_f2p(import.meta.url)), "static");
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { site, nav, services, photos } from "./config.mjs";
 
+const STATIC = join(dirname(fileURLToPath(import.meta.url)), "static");
+export const PREVIEW = process.env.PREVIEW === "1";
 export const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const relTo = (from) => (to = "") => { const out = "../".repeat(from.split("/").filter(Boolean).length) + to; return out === "" ? "./" : out; };
 
-// Relative link from the page being built (`from`, e.g. "lending/bridging-finance/") to `to` (e.g. "contact/").
-export const relTo = (from) => (to = "") => {
-  const depth = from.split("/").filter(Boolean).length;
-  const prefix = "../".repeat(depth);
-  const out = prefix + to;
-  return out === "" ? "./" : out;
-};
-
-/* ------------------------------------------------------------------ images */
-const IMG = {
-  "hero-city-day": [[1200, 2400], 2400, 1600],
-  "canary-wharf": [[1200, 2400], 2400, 1600, "hero-city-day"],
-  "office-day": [[1000, 2000], 2000, 1400],
-  "development-golden-hour": [[1200, 2400], 2400, 1500],
-  "stone-light": [[1200, 2400], 2400, 1200],
-  "townhouse-refurbishment": [[800, 1600], 1600, 2000],
-  "townhouse-terrace": [[800, 1600], 1600, 2000],
-  "period-door": [[800, 1600], 1600, 2000],
-  "commercial-glass": [[1000, 2000], 2000, 1400],
-  ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`team-${n}`, [[450, 900], 900, 1100]])),
-};
-const STOCK_WIDTHS = [640, 960, 1280, 1920, 2560];
+/* ------------------------------------------------------------------ photos */
+const WIDTHS = [640, 960, 1280, 1920];
 const unsplash = (id, w, extra = "") => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=72&w=${w}${extra}`;
-// Photo source: self-hosted stock file > Unsplash CDN > generated placeholder.
-const source = (r, name) => {
-  const [widths, , , alias] = IMG[name];
-  const local = (wd) => r(`assets/img/photo/${alias || name}-${wd}.jpg`);
-  const fallback = local(widths[0]);
+export const img = (r, name, { alt, sizes = "100vw", eager = false, cls = "" } = {}) => {
   const p = photos[name];
-  if (p) {
-    const self = STOCK_WIDTHS.filter((wd) => existsSync(_join(STATIC, `assets/img/photo/stock/${name}-${wd}.jpg`)));
-    if (self.length) return { src: r(`assets/img/photo/stock/${name}-${self[Math.min(2, self.length - 1)]}.jpg`), srcset: self.map((wd) => `${r(`assets/img/photo/stock/${name}-${wd}.jpg`)} ${wd}w`).join(", "), fallback: null, alt: p.alt };
-    return { src: unsplash(p.id, 1280), srcset: STOCK_WIDTHS.map((wd) => `${unsplash(p.id, wd)} ${wd}w`).join(", "), fallback, alt: p.alt };
+  const a = alt === undefined ? p.alt : alt;
+  const local = WIDTHS.filter((w) => existsSync(join(STATIC, `assets/img/photo/stock/${name}-${w}.jpg`)));
+  let src, srcset, onerr = "";
+  if (local.length) {
+    src = r(`assets/img/photo/stock/${name}-${local[Math.min(2, local.length - 1)]}.jpg`);
+    srcset = local.map((w) => `${r(`assets/img/photo/stock/${name}-${w}.jpg`)} ${w}w`).join(", ");
+  } else {
+    src = unsplash(p.id, 1280); srcset = WIDTHS.map((w) => `${unsplash(p.id, w)} ${w}w`).join(", ");
+    onerr = ` onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${r("assets/img/photo/fallback-dark.jpg")}'"`;
   }
-  return { src: fallback, srcset: widths.map((wd) => `${local(wd)} ${wd}w`).join(", "), fallback: null, alt: "" };
+  return `<img src="${src}" srcset="${srcset}" sizes="${sizes}" width="1600" height="1067" alt="${esc(a)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ""}${onerr}>`;
 };
-export const img = (r, name, { alt, sizes = "100vw", eager = false, cls = "", attrs = "" } = {}) => {
-  const [, w, h] = IMG[name];
-  const s = source(r, name);
-  const a = alt === undefined ? s.alt : alt;
-  const onerr = s.fallback ? ` onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${s.fallback}'"` : "";
-  return `<img src="${s.src}" srcset="${s.srcset}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(a)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ""}${onerr} ${attrs}>`;
-};
-// Absolute URL for social sharing images.
 export const imgAbs = (name) => {
   const p = photos[name];
-  if (p) {
-    if (existsSync(_join(STATIC, `assets/img/photo/stock/${name}-1280.jpg`))) return `${site.domain}/assets/img/photo/stock/${name}-1280.jpg`;
-    return unsplash(p.id, 1200, "&h=630");
-  }
-  const [widths, , , alias] = IMG[name];
-  return `${site.domain}/assets/img/photo/${alias || name}-${widths[widths.length - 1]}.jpg`;
+  if (existsSync(join(STATIC, `assets/img/photo/stock/${name}-1280.jpg`))) return `${site.domain}/assets/img/photo/stock/${name}-1280.jpg`;
+  return unsplash(p.id, 1200, "&h=630");
 };
-export const imgPath = (name) => `assets/img/photo/${name}-${IMG[name][0][IMG[name][0].length - 1]}.jpg`;
 
 /* ------------------------------------------------------------------- icons */
-const svg = (vb, body, cls = "", extra = "") => `<svg class="${cls}" viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ${extra}>${body}</svg>`;
-export const ICONS = {
-  bridging: `<path d="M3 30h42"/><path d="M8 30c5-11 27-11 32 0"/><path d="M16 23.6V30M24 21.8V30M32 23.6V30"/><path d="M8 30v10M40 30v10"/><path d="M3 40h42" opacity=".5"/>`,
-  refurbishment: `<path d="M10 40V21L24 10l14 11v19"/><path d="M5 12v30M43 12v30M5 27h38M5 42h38"/><rect x="19" y="30" width="10" height="12"/><path d="M5 18l7-6M43 18l-7-6" opacity=".5"/>`,
-  development: `<path d="M14 42V7"/><path d="M5 8h38"/><path d="M14 3l-9 5M14 3l29 5"/><path d="M35 8v11"/><rect x="31" y="19" width="8" height="5"/><path d="M22 42V29h18v13M22 35.5h18M31 29v13"/><path d="M3 42h42"/><path d="M14 14l3-3M14 20l3-3M14 26l3-3M14 32l3-3" opacity=".6"/>`,
-  auction: `<path d="M9.5 19.5l10-10 6.5 6.5-10 10z"/><path d="M7 17l10-10M18.5 28.5l10-10"/><path d="M22.8 22.2l15.7 15.7"/><path d="M7 42h22M10 38h16"/>`,
-  commercial: `<rect x="13" y="6" width="22" height="36"/><path d="M13 14h22M13 22h22M13 30h22M20.3 6v36M27.6 6v28"/><path d="M3 42h42"/><path d="M24 34v8" />`,
-  business: `<rect x="5" y="15" width="38" height="25"/><path d="M18 15v-4.5h12V15"/><path d="M5 25h38"/><path d="M21 22.5h6v5h-6z"/>`,
-  direct: `<path d="M4 24h38"/><path d="M34 16l8 8-8 8"/><circle cx="8" cy="24" r="3"/>`,
-  judgement: `<path d="M24 6v36M14 42h20"/><path d="M8 12h32"/><path d="M8 12l-5 13h10z"/><path d="M40 12l-5 13h10z"/><circle cx="24" cy="8" r="2"/>`,
-  speed: `<circle cx="24" cy="26" r="16"/><path d="M24 26V16M24 26l7 5"/><path d="M20 4h8M24 4v6"/>`,
-  certainty: `<path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/>`,
-  people: `<circle cx="18" cy="16" r="6"/><path d="M6 40c0-7 5-12 12-12s12 5 12 12"/><circle cx="34" cy="18" r="5"/><path d="M32 28c6 0 10 4 10 10"/>`,
-  document: `<path d="M10 4h20l10 10v30H10z"/><path d="M30 4v10h10"/><path d="M16 24h18M16 30h18M16 36h12"/>`,
-  phone: `<path d="M10 6h8l4 10-5 3c2 5 6 9 11 11l3-5 10 4v8c0 2-2 4-4 4C20 41 7 28 6 10c0-2 2-4 4-4z"/>`,
+const I = {
+  expertise: `<circle cx="24" cy="18" r="10"/><circle cx="24" cy="18" r="5.5"/><path d="M17.5 26l-4 15 6-3.5 4.5 5 2.4-14M30.5 26l4 15-6-3.5-4.5 5"/>`,
+  integrity: `<path d="M24 5l15 5.5v11c0 9.6-6.4 17.6-15 21.5C15.4 39.1 9 31.1 9 21.5v-11z"/><path d="M17.5 24l4.5 4.5 9-9.5"/>`,
+  proactive: `<path d="M7 41h34"/><path d="M11 41V31h6v10M21 41V25h6v16M31 41V18h6v23"/><path d="M10 22l9-7 6 4 13-11"/><path d="M33 8h5v5"/>`,
+  partnership: `<circle cx="17" cy="15" r="5.5"/><circle cx="32" cy="17" r="4.5"/><path d="M6 39c0-7 5-11.5 11-11.5S28 32 28 39"/><path d="M27 28.5c1.5-.7 3.2-1 5-1 5.3 0 9 3.7 9 9.5"/>`,
+  ledger: `<rect x="9" y="6" width="30" height="36" rx="1"/><path d="M15 6v36M20 15h13M20 22h13M20 29h8"/>`,
+  tax: `<path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8"/><path d="M18 34l12-12"/><circle cx="19" cy="23.5" r="2"/><circle cx="29" cy="32.5" r="2"/>`,
+  growth: `<path d="M6 40h36"/><path d="M9 33l9-9 7 6 14-15"/><path d="M32 15h7v7"/>`,
+  phone: `<path d="M10 7h7l3.5 8.5-4.5 3c2 4.5 5.5 8 10 10l3-4.5L37.5 27v7c0 1.7-1.3 3-3 3C20 36 11 27 7 12.5 7 9 8.3 7 10 7z"/>`,
+  mail: `<rect x="6" y="11" width="36" height="26" rx="1"/><path d="M6 13l18 13 18-13"/>`,
+  globe: `<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 10.5 7 17s-2 12-7 17c-5-5-7-10.5-7-17s2-12 7-17z"/>`,
+  pin: `<path d="M24 42s13-12.2 13-23a13 13 0 10-26 0c0 10.8 13 23 13 23z"/><circle cx="24" cy="19" r="4.5"/>`,
+  lock: `<rect x="10" y="21" width="28" height="20" rx="2"/><path d="M16 21v-6a8 8 0 0116 0v6"/><circle cx="24" cy="31" r="2.5"/>`,
+  doc: `<path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 30h15M17 36h10"/>`,
+  calc: `<rect x="11" y="5" width="26" height="38" rx="2"/><rect x="16" y="10" width="16" height="8"/><path d="M17 25h2M23 25h2M29 25h2M17 31h2M23 31h2M29 31h2M17 37h2M23 37h2M29 37h2"/>`,
+  refer: `<circle cx="15" cy="15" r="5"/><path d="M5 37c0-6 4.5-10 10-10 3 0 5.5 1 7.3 2.8"/><path d="M27 31h15M36 25l6 6-6 6"/>`,
+  team: `<circle cx="24" cy="14" r="6"/><circle cx="11" cy="19" r="4"/><circle cx="37" cy="19" r="4"/><path d="M13 40c0-6.5 4.8-11 11-11s11 4.5 11 11M3 37c0-4.6 3.4-8 8-8M45 37c0-4.6-3.4-8-8-8"/>`,
+  calendar: `<rect x="7" y="10" width="34" height="31" rx="1"/><path d="M7 19h34M16 5v9M32 5v9M15 27h4M22 27h4M29 27h4M15 33h4M22 33h4"/>`,
+  question: `<circle cx="24" cy="24" r="17"/><path d="M19 19a5 5 0 1110 0c0 3.5-5 4-5 8M24 33v1"/>`,
+  book: `<path d="M8 9c5-2 11-2 16 1v31c-5-3-11-3-16-1zM40 9c-5-2-11-2-16 1v31c5-3 11-3 16-1z"/>`,
+  case: `<rect x="6" y="15" width="36" height="25" rx="1"/><path d="M17 15v-5h14v5M6 25h36"/>`,
+  unsure: `<circle cx="20" cy="20" r="12"/><path d="M29 29l11 11"/>`,
 };
-export const icon = (name, cls = "") => svg("0 0 48 48", ICONS[name], cls);
-export const arrow = `<svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true" focusable="false"><path d="M0 5h17M13 1l4 4-4 4"/></svg>`;
-export const infoIcon = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5M10 6v.5"/></svg>`;
+export const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[name]}</svg>`;
+export const arrow = `<svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><path d="M0 5h15M11 1l4 4-4 4"/></svg>`;
+const diag = (cls) => `<svg class="${cls}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="100" y1="0" x2="0" y2="100"/></svg>`;
 
-/* --------------------------------------------- phoenix mark and watermark */
-const MARK_PATHS = `<path d="M24 54c0-13-6-20-2-33 2-6 4-10 2-17"/><path d="M23 52C10 46 4 32 8 13"/><path d="M23 49c-8-6-11-15-9-27"/><path d="M25 52c13-6 19-20 15-39"/><path d="M25 49c8-6 11-15 9-27"/><path d="M15 54h18"/>`;
-export const mark = (cls = "") => svg("0 0 48 58", MARK_PATHS, cls);
+/* --------------------------------------------------------- contact helper */
+export const tbc = (verified) => (PREVIEW && !verified ? `<span class="tbc">to confirm</span>` : "");
+export const phoneLink = () => `<a href="tel:${site.phone.href}">${esc(site.phone.display)}</a>${tbc(site.phone.verified)}`;
+export const emailLink = () => `<a href="mailto:${site.email.display}">${esc(site.email.display)}</a>${tbc(site.email.verified)}`;
+export const portalHref = (r) => site.portalUrl || r("client-portal/");
+export const portalAttrs = () => (site.portalUrl ? ' rel="noopener" target="_blank"' : "");
 
-const feather = () => {
-  const paths = [];
-  const bx = 300, by = 590;
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < 11; i++) {
-      const t = i / 10;
-      const a = ((10 + t * 66) * Math.PI) / 180;
-      const L = 540 - t * 250;
-      const tx = bx + side * Math.sin(a) * L, ty = by - Math.cos(a) * L;
-      const c1x = bx + side * L * 0.06, c1y = by - L * 0.42;
-      const c2x = bx + side * Math.sin(a) * L * 1.08, c2y = by - Math.cos(a) * L * 1.22;
-      paths.push(`<path d="M${bx + side * 2} ${by}C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" opacity="${(1 - t * 0.55).toFixed(2)}"/>`);
-    }
-  }
-  paths.push(`<path d="M300 590c-14-120 30-190 4-300-12-50 10-100-4-170"/>`);
-  paths.push(`<path d="M300 590c10-90-24-150-2-230" opacity=".6"/>`);
-  return paths.join("");
-};
-const FEATHER = feather();
-export const watermark = (cls = "phoenix-watermark") => `<svg class="${cls}" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true" focusable="false">${FEATHER}</svg>`;
+/* ----------------------------------------------------------------- brand */
+export const emblemImg = (r, cls = "brand__emblem") => `<img class="${cls}" src="${r(site.emblem)}" width="240" height="132" alt="">`;
+export const brand = (r) => site.logo
+  ? `<a class="brand" href="${r("")}" aria-label="Phoenix Accountancy, home"><img class="brand__logo" src="${r(site.logo.src)}" width="${site.logo.width}" height="${site.logo.height}" alt=""></a>`
+  : `<a class="brand" href="${r("")}" aria-label="Phoenix Accountancy, home">${emblemImg(r)}<span class="brand__word" aria-hidden="true"><span class="brand__name">PHOENIX</span><span class="brand__sub">ACCOUNTANCY</span></span></a>`;
 
-/* -------------------------------------------------------------- brand/logo */
-export const brand = (r, { cls = "" } = {}) =>
-  `<a class="brand ${cls}" href="${r("")}" aria-label="Phoenix Capital, home"><img class="brand__logo" src="${r(site.logo.src)}" width="${site.logo.width}" height="${site.logo.height}" alt="Phoenix Capital"></a>`;
-export const markImg = (r, cls = "brand-mark") => `<img class="${cls}" src="${r("assets/img/brand/phoenix-mark.svg")}" width="64" height="64" alt="" aria-hidden="true">`;
-
-/* -------------------------------------------------------------------- nav */
-export const NAV = [
-  { label: "Lending", href: "lending/", key: "lending" },
-  { label: "Brokers", href: "brokers/", key: "brokers" },
-  { label: "About", href: "about/", key: "about" },
-  { label: "Insights", href: "insights/", key: "insights" },
-  { label: "Contact", href: "contact/", key: "contact" },
-];
-
+/* ---------------------------------------------------------------- header */
 const header = (r, active) => `
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="container">
     ${brand(r)}
-    <nav class="nav" aria-label="Main">
-      <ul class="nav__list">
-        ${NAV.map((n) => `<li class="nav__item"><a class="nav__link" href="${r(n.href)}"${active === n.key ? ' aria-current="true"' : ""}>${n.label}</a>${
-          n.key === "lending"
-            ? `<ul class="nav__sub">${products.map((p) => `<li><a href="${r(`lending/${p.slug}/`)}">${p.name}${arrow}</a></li>`).join("")}</ul>`
-            : ""
-        }</li>`).join("")}
-      </ul>
-    </nav>
-    <a class="btn btn--sm header-cta" href="${r("contact/")}">Submit an Enquiry</a>
+    <nav class="nav" aria-label="Main"><ul>${nav.map((n) => `<li><a href="${r(n.href)}"${active === n.href ? ' aria-current="page"' : ""}>${n.label}</a></li>`).join("")}</ul></nav>
+    <div class="header-actions">
+      <a class="portal-link" href="${portalHref(r)}"${portalAttrs()}>${icon("lock", "icon-inline")}<span class="portal-text">Access Your Documents</span><span class="sr-only"> (client portal)</span></a>
+      <a class="btn btn--sm" href="${r("book-a-consultation/")}">Book a Consultation</a>
+    </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-  ${watermark("mobile-menu__watermark")}
-  <nav aria-label="Mobile">
-    <ul class="mobile-menu__list">
-      ${NAV.map((n, i) => `<li><a href="${r(n.href)}"${active === n.key ? ' aria-current="true"' : ""}>${n.label}<small>0${i + 1}</small></a></li>`).join("")}
-    </ul>
-  </nav>
+  <nav aria-label="Mobile"><ul>
+    ${nav.map((n) => `<li><a href="${r(n.href)}">${n.label}</a></li>`).join("")}
+    <li><a href="${r("find-the-right-team/")}">Find the Right Team</a></li>
+    <li><a href="${r("refer-a-client/")}">Refer a Client</a></li>
+  </ul></nav>
   <div class="mobile-menu__foot">
-    <a class="btn" href="${r("contact/")}">Submit an Enquiry</a>
-    <p class="mobile-menu__contact">${esc(site.phone)}<br><a href="mailto:${site.email}">${site.email}</a></p>
+    <a class="btn" href="${r("book-a-consultation/")}">Book a Consultation</a>
+    <a class="btn btn--outline" href="${portalHref(r)}"${portalAttrs()}>${icon("lock", "icon-inline")} Access Your Documents</a>
   </div>
 </div>`;
 
-/* ------------------------------------------------------------------ footer */
+/* ---------------------------------------------------------------- footer */
 const footer = (r) => `
 <footer class="site-footer">
-  ${watermark()}
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        ${brand(r)}
-        <p>Short-term, business-purpose property finance from a direct, decision-making lender.</p>
-        <div class="mt-m"><a class="btn btn--sm" href="${r("contact/")}">Submit an Enquiry</a></div>
+        <div class="emblem-ring">${emblemImg(r, "")}</div>
+        <p>Expert accounting and practical tax advice for businesses and individuals in London and beyond.</p>
       </div>
-      <div class="footer-col">
-        <h2>Lending</h2>
-        <ul>${products.map((p) => `<li><a class="u-link" href="${r(`lending/${p.slug}/`)}">${p.name}</a></li>`).join("")}</ul>
-      </div>
-      <div class="footer-col">
-        <h2>Company</h2>
-        <ul>
-          <li><a class="u-link" href="${r("about/")}">About</a></li>
-          <li><a class="u-link" href="${r("brokers/")}">Brokers</a></li>
-          <li><a class="u-link" href="${r("insights/")}">Insights</a></li>
-          <li><a class="u-link" href="${r("contact/")}">Contact</a></li>
-          <li><a class="u-link" href="${r("complaints/")}">Complaints</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>Contact</h2>
-        <address>
-          ${esc(site.phone)}<br>
-          <a class="u-link" href="mailto:${site.email}">${site.email}</a><br><br>
-          ${site.registeredOffice.street}<br>${site.registeredOffice.locality}, ${site.registeredOffice.region}<br>${site.registeredOffice.postcode}
-        </address>
+      <div class="footer-col"><h2>Services</h2><ul>
+        ${services.map((s) => `<li><a class="u-link" href="${r(s.slug + "/")}">${s.name}</a></li>`).join("")}
+        <li><a class="u-link" href="${r("tools/vat-calculator/")}">VAT calculator</a></li>
+      </ul></div>
+      <div class="footer-col"><h2>Practice</h2><ul>
+        <li><a class="u-link" href="${r("about/")}">About us</a></li>
+        <li><a class="u-link" href="${r("resources/")}">Resources</a></li>
+        <li><a class="u-link" href="${r("book-a-consultation/")}">Book a consultation</a></li>
+        <li><a class="u-link" href="${r("refer-a-client/")}">Refer a client</a></li>
+        <li><a class="u-link" href="${r("find-the-right-team/")}">Find the right team</a></li>
+        <li><a class="u-link" href="${portalHref(r)}"${portalAttrs()}>Client portal</a></li>
+      </ul></div>
+      <div class="footer-col"><h2>Contact</h2>
+        <p class="contact-line">${icon("phone")}<span>${phoneLink()}</span></p>
+        <p class="contact-line">${icon("mail")}<span>${emailLink()}</span></p>
+        <p class="contact-line">${icon("pin")}<span>${esc(site.city)}</span></p>
+        <p class="mt-s"><a class="link" href="${r("contact/")}">Contact page ${arrow}</a></p>
       </div>
     </div>
-    <div class="footer-compliance">
-      <div class="stack">
-        <p class="key">${esc(compliance.businessPurpose)}</p>
-        <p>${esc(compliance.risk)}</p>
-      </div>
-      <div class="stack">
-        <p>${esc(compliance.legalLine)}</p>
-        <p>${esc(site.amlLine)}</p>
-        <p>${esc(site.icoLine)}</p>
-      </div>
+    <div class="footer-legal">
+      <p class="mb-0">Phoenix Accountancy is a trading name of ${site.legalEntity}. Registered in England and Wales, company number ${site.companyNumber}. Registered office: ${site.registeredOffice.street}, ${site.registeredOffice.locality}, ${site.registeredOffice.region}, ${site.registeredOffice.postcode}.</p>
+      <p class="mb-0">${esc(site.professionalLine)} ${esc(site.amlLine)} ${esc(site.piiLine)} ${esc(site.icoLine)}.</p>
     </div>
     <div class="footer-bottom">
       <p class="mb-0">© <span data-year>${new Date().getFullYear()}</span> ${site.legalEntity}. All rights reserved.</p>
       <ul>
         <li><a href="${r("privacy-policy/")}">Privacy Policy</a></li>
         <li><a href="${r("cookie-policy/")}">Cookie Policy</a></li>
-        <li><a href="${r("terms-of-use/")}">Terms of Use</a></li>
+        <li><a href="${r("website-terms/")}">Website Terms</a></li>
         <li><a href="${r("complaints/")}">Complaints</a></li>
-        <li><a href="${r("important-information/")}">Important Information</a></li>
+        <li><a href="${r("sitemap/")}">Sitemap</a></li>
         <li><button type="button" data-consent-action="manage">Cookie settings</button></li>
       </ul>
     </div>
   </div>
 </footer>`;
 
-/* -------------------------------------------------------- cookie consent */
 const cookieUI = (r) => `
-<section class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie consent" hidden>
+<section class="cookie-banner" id="cookie-banner" aria-label="Cookie consent" hidden>
   <h2>Your privacy</h2>
-  <p>We use strictly necessary cookies to run this website. With your permission we would also like to use optional analytics cookies to understand how the site is used. You can accept, reject or choose. See our <a href="${r("cookie-policy/")}">Cookie Policy</a>.</p>
+  <p>We use strictly necessary cookies to run this website. With your permission, we'd also like to use optional analytics cookies to understand how it's used. See our <a href="${r("cookie-policy/")}">Cookie Policy</a>.</p>
   <div class="btn-row">
     <button class="btn" type="button" data-consent-action="accept">Accept all</button>
     <button class="btn" type="button" data-consent-action="reject">Reject optional</button>
-    <button class="btn btn--quiet" type="button" data-consent-action="manage">Manage preferences</button>
+    <button class="btn btn--outline" type="button" data-consent-action="manage">Manage</button>
   </div>
 </section>
 <div class="modal" id="cookie-prefs" hidden>
   <div class="modal__backdrop" data-consent-action="close"></div>
   <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="prefs-title" tabindex="-1">
-    <button class="modal__close" type="button" data-consent-action="close" aria-label="Close preferences"></button>
-    <p class="eyebrow">Cookie preferences</p>
-    <h2 id="prefs-title">Manage your preferences</h2>
-    <p class="small muted mb-m">Choose which optional cookies you allow. You can change your mind at any time using the Cookie settings link in the footer.</p>
-    <div class="pref"><h3>Strictly necessary</h3><p>Required for the site to work, including remembering your cookie choices. Always on.</p><label class="switch"><input type="checkbox" checked disabled aria-label="Strictly necessary cookies, always on"><span></span></label></div>
-    <div class="pref"><h3>Analytics</h3><p>Help us understand how visitors use the site so that we can improve it.</p><label class="switch"><input type="checkbox" id="pref-analytics" aria-label="Analytics cookies"><span></span></label></div>
-    <div class="pref"><h3>Marketing</h3><p>Used to measure the effectiveness of our advertising. Not currently in use.</p><label class="switch"><input type="checkbox" id="pref-marketing" aria-label="Marketing cookies"><span></span></label></div>
-    <div class="btn-row">
-      <button class="btn" type="button" data-consent-action="save">Save preferences</button>
-      <button class="btn btn--quiet" type="button" data-consent-action="accept">Accept all</button>
-      <button class="btn btn--quiet" type="button" data-consent-action="reject">Reject optional</button>
-    </div>
+    <button class="modal__close" type="button" data-consent-action="close" aria-label="Close">×</button>
+    <h2 id="prefs-title">Cookie preferences</h2>
+    <p class="small">Choose which optional cookies you allow. You can change this at any time from the footer.</p>
+    <div class="pref"><h3>Strictly necessary</h3><p>Needed for the site to work and to remember your choices. Always on.</p><label class="switch"><input type="checkbox" checked disabled aria-label="Strictly necessary cookies, always on"><span></span></label></div>
+    <div class="pref"><h3>Analytics</h3><p>Help us understand how visitors use the site.</p><label class="switch"><input type="checkbox" id="pref-analytics" aria-label="Analytics cookies"><span></span></label></div>
+    <div class="pref"><h3>Marketing</h3><p>Not currently in use.</p><label class="switch"><input type="checkbox" id="pref-marketing" aria-label="Marketing cookies"><span></span></label></div>
+    <div class="btn-row"><button class="btn" type="button" data-consent-action="save">Save preferences</button><button class="btn btn--outline" type="button" data-consent-action="reject">Reject optional</button></div>
   </div>
 </div>`;
 
-/* --------------------------------------------------------------- schema */
-export const orgSchema = () => {
+/* ---------------------------------------------------------------- schema */
+const orgSchema = () => {
   const o = site.registeredOffice;
-  const address = { "@type": "PostalAddress", streetAddress: o.street, addressLocality: o.locality, addressRegion: o.region, postalCode: o.postcode, addressCountry: o.country };
-  const org = {
-    "@type": "Organization",
-    "@id": `${site.domain}/#organization`,
-    name: site.name,
-    legalName: site.legalEntity,
-    url: `${site.domain}/`,
-    logo: `${site.domain}/assets/img/brand/phoenix-capital-logo.png`,
-    email: site.email,
-    address,
-    identifier: { "@type": "PropertyValue", propertyID: "Companies House number", value: site.companyNumber },
+  const s = {
+    "@type": "AccountingService", "@id": `${site.domain}/#organization`, name: site.name, legalName: site.legalEntity, url: `${site.domain}/`,
+    logo: `${site.domain}/icon-512.png`, image: `${site.domain}/assets/img/og-default.jpg`,
+    address: { "@type": "PostalAddress", streetAddress: o.street, addressLocality: o.locality, addressRegion: o.region, postalCode: o.postcode, addressCountry: o.country },
+    areaServed: { "@type": "City", name: "London" },
+    makesOffer: services.map((x) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: x.name, url: `${site.domain}/${x.slug}/` } })),
   };
-  if (!site.phone.includes("[")) org.telephone = site.phone;
-  const fs = {
-    "@type": "FinancialService",
-    "@id": `${site.domain}/#financialservice`,
-    name: site.name,
-    url: `${site.domain}/`,
-    image: `${site.domain}/assets/img/og-default.jpg`,
-    description: "Short-term, business-purpose property finance: bridging, refurbishment, development, auction and commercial bridging loans, and secured business loans.",
-    parentOrganization: { "@id": `${site.domain}/#organization` },
-    address,
-    areaServed: { "@type": "Country", name: "United Kingdom" },
-    email: site.email,
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Lending products",
-      itemListElement: products.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "LoanOrCredit", name: p.name, url: `${site.domain}/lending/${p.slug}/` } })),
-    },
-  };
-  if (!site.phone.includes("[")) fs.telephone = site.phone;
-  return [org, fs];
+  if (site.phone.verified) s.telephone = site.phone.display;
+  if (site.email.verified) s.email = site.email.display;
+  return s;
 };
+export const crumbsSchema = (crumbs) => ({ "@type": "BreadcrumbList", itemListElement: [["Home", ""], ...crumbs].map(([n, h], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: `${site.domain}/${h}` })) });
 
 /* ------------------------------------------------------------------ shell */
-// Preview mode: build with `PREVIEW=1 node build.mjs` for a non-live copy (e.g. GitHub Pages).
-// Adds a "Preview" bar, keeps search engines out and stops the forms from submitting.
-export const PREVIEW = process.env.PREVIEW === "1";
-const previewBar = `<div class="preview-bar" role="note"><strong>Preview</strong><span>This website is not yet live. Forms are switched off and enquiries cannot be sent.</span></div>`;
-export const page = ({ path, title, description, active = "", body, schema = [], ogImage, noindex = false, ogType = "website" }) => {
-  // 404.html is served at arbitrary URLs, so it uses root-absolute links.
+export const page = ({ path, title, description, active = "", body, schema = [], ogImage, noindex = false }) => {
   const r = path.endsWith(".html") ? (to = "") => "/" + to : relTo(path);
   const url = `${site.domain}/${path}`;
-  const og = ogImage && /^https?:/.test(ogImage) ? ogImage : `${site.domain}/${ogImage || "assets/img/og-default.jpg"}`;
-  const ld = { "@context": "https://schema.org", "@graph": [...orgSchema(), ...schema] };
+  const og = ogImage || `${site.domain}/assets/img/og-default.jpg`;
+  const robots = PREVIEW ? "noindex, nofollow" : noindex ? "noindex, follow" : "index, follow, max-image-preview:large";
   return `<!doctype html>
 <html lang="en-GB"${PREVIEW ? ' data-preview="1"' : ""}>
 <head>
@@ -297,34 +198,23 @@ export const page = ({ path, title, description, active = "", body, schema = [],
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-${PREVIEW ? '<meta name="robots" content="noindex, nofollow">' : noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
-<meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="Phoenix Capital">
-<meta property="og:locale" content="en_GB">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${og}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta name="robots" content="${robots}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Phoenix Accountancy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${og}">
-<meta name="theme-color" content="#FAF8F5">
+<meta name="theme-color" content="#0B0E13">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="${r("favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="${r("favicon-32.png")}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${r("apple-touch-icon.png")}">
 <link rel="manifest" href="${r("site.webmanifest")}">
-<link rel="preload" href="${r("assets/fonts/cormorant-garamond-latin-300-normal.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r("assets/fonts/cormorant-garamond-latin-600-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r("assets/fonts/inter-latin-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r("assets/css/main.css")}">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [orgSchema(), ...schema] })}</script>
 </head>
 <body${PREVIEW ? ' class="is-preview"' : ""}>
-${PREVIEW ? previewBar : ""}
+${PREVIEW ? `<div class="preview-bar" role="note"><strong>Preview</strong><span>This website is not yet live. Forms are switched off and nothing you enter will be sent.</span></div>` : ""}
 ${header(r, active)}
 <main id="main">
 ${body(r)}
@@ -338,50 +228,27 @@ ${cookieUI(r)}
 };
 
 /* --------------------------------------------------------- shared blocks */
-export const pageHero = (r, { crumbs = [], eyebrow, title, lead, image, meta = "", short = false, children = "" }) => `
-<section class="page-hero theme-paper${short ? " page-hero--short" : ""}${image ? " page-hero--image" : ""}">
-  <div class="ember-glow" aria-hidden="true"></div>
-  ${watermark()}
+export const pageHero = (r, { crumbs = [], eyebrow, title, lead, image, actions = "" }) => `
+<section class="page-hero">
+  ${image ? `<div class="page-hero__media">${img(r, image, { alt: "", eager: true, sizes: "60vw" })}</div>${diag("page-hero__line")}` : ""}
   <div class="container">
-    <div class="page-hero__grid">
-      <div class="page-hero__text">
-        ${crumbs.length ? `<nav aria-label="Breadcrumb"><ol class="breadcrumb" data-reveal>${[["Home", ""], ...crumbs].map(([l, h], i, a) => i === a.length - 1 ? `<li aria-current="page">${esc(l)}</li>` : `<li><a href="${r(h)}">${esc(l)}</a></li>`).join("")}</ol></nav>` : ""}
-        ${eyebrow ? `<p class="eyebrow" data-reveal>${esc(eyebrow)}</p>` : ""}
-        <h1 data-reveal style="--d:.08s">${title}</h1>
-        ${lead ? `<p class="lead" data-reveal style="--d:.16s">${lead}</p>` : ""}
-        ${meta}
-        ${children}
-      </div>
-      ${image ? `<div class="page-hero__media" data-reveal style="--d:.2s"><figure class="frame">${img(r, image, { eager: true, sizes: "(min-width: 900px) 460px, 100vw" })}</figure></div>` : ""}
+    <div class="page-hero__text">
+      ${crumbs.length ? `<nav aria-label="Breadcrumb"><ol class="breadcrumb">${[["Home", ""], ...crumbs].map(([l, h], i, a) => i === a.length - 1 ? `<li aria-current="page">${esc(l)}</li>` : `<li><a href="${r(h)}">${esc(l)}</a></li>`).join("")}</ol></nav>` : ""}
+      ${eyebrow ? `<p class="eyebrow" data-reveal>${esc(eyebrow)}</p>` : ""}
+      <h1 data-reveal style="--d:.06s">${title}</h1>
+      ${lead ? `<p class="lead" data-reveal style="--d:.12s">${lead}</p>` : ""}
+      ${actions ? `<div class="btn-row" data-reveal style="--d:.18s">${actions}</div>` : ""}
     </div>
   </div>
 </section>`;
+export const heroLine = diag("hero__line");
 
-export const breadcrumbSchema = (crumbs) => ({
-  "@type": "BreadcrumbList",
-  itemListElement: [["Home", ""], ...crumbs].map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site.domain}/${href}` })),
-});
-
-export const termsStrip = (items, theme = "theme-white") => `
-<section class="${theme} terms-band" aria-label="Key terms">
-  <div class="container">
-    <ul class="terms">
-      ${items.map((t, i) => `<li data-reveal style="--d:${i * 0.08}s"><span class="terms__label">${esc(t.label)}</span><span class="terms__value">${t.value}</span></li>`).join("")}
-    </ul>
-  </div>
-</section>`;
-
-export const riskNote = (text = compliance.risk) => `<p class="risk-note">${infoIcon}<span>${esc(text)}</span></p>`;
-
-export const ctaBand = (r, { eyebrow = "Next steps", title = "Tell us about your next transaction.", lead = "Share the essentials and a member of our lending team will respond with a clear view." } = {}) => `
-<section class="cta-band section theme-white">
-  <div class="ember-glow" aria-hidden="true"></div>
-  ${watermark()}
-  <div class="container container--narrow">
-    ${markImg(r)}
-    <p class="eyebrow" data-reveal>${esc(eyebrow)}</p>
-    <h2 data-reveal style="--d:.08s">${title}</h2>
-    <p class="lead mt-m" data-reveal style="--d:.16s">${lead}</p>
-    <div class="btn-row mt-l" data-reveal style="--d:.24s"><a class="btn" href="${r("contact/")}">Submit an Enquiry</a></div>
+export const ctaBand = (r, { title = "Let's talk about what you need.", lead = "Book a consultation and we'll discuss your situation, explain how we can help and agree the next steps." } = {}) => `
+<section class="cta-band section">
+  <div class="container narrow">
+    <div class="emblem-ring">${emblemImg(r, "")}</div>
+    <h2 data-reveal>${title}</h2>
+    <p class="lead" data-reveal style="--d:.08s">${lead}</p>
+    <div class="btn-row" data-reveal style="--d:.14s"><a class="btn" href="${r("book-a-consultation/")}">Book a Consultation</a><a class="link" href="${r("contact/")}">Contact us ${arrow}</a></div>
   </div>
 </section>`;

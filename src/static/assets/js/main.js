@@ -311,4 +311,43 @@
       wrap.innerHTML = ""; wrap.appendChild(f);
     });
   });
+
+  /* Pre-select a service on enquiry forms from ?service=... */
+  var params = new URLSearchParams(location.search);
+  if (params.get("service")) {
+    $$("select[data-service-select]").forEach(function (sel) {
+      $$("option", sel).forEach(function (o) { if (o.dataset.key === params.get("service")) sel.value = o.value; });
+    });
+  }
+
+  /* Find the right team */
+  var finder = $("[data-finder]");
+  if (finder) {
+    var showResult = function (key) {
+      $$("[data-result]").forEach(function (r) { r.hidden = r.dataset.result !== key; });
+      var empty = $("[data-result-empty]"); if (empty) empty.hidden = !!key;
+    };
+    finder.addEventListener("change", function (e) { if (e.target.name === "need") showResult(e.target.value); });
+    var pre = params.get("service"); if (pre && $("input[value='" + pre + "']", finder)) { $("input[value='" + pre + "']", finder).checked = true; showResult(pre); }
+  }
+
+  /* VAT calculator */
+  var calc = $("[data-vat-calc]");
+  if (calc) {
+    var amount = $("#vat-amount", calc), rate = $("#vat-rate", calc);
+    var gbp = function (n) { return "£" + n.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var run = function () {
+      var a = parseFloat(String(amount.value).replace(/[^\d.]/g, "")), r = parseFloat(rate.value) / 100;
+      var mode = ($("input[name=vat-mode]:checked", calc) || {}).value || "add";
+      var net, vat, gross;
+      if (isNaN(a)) { net = vat = gross = 0; }
+      else if (mode === "add") { net = a; vat = a * r; gross = a + vat; }
+      else { gross = a; net = a / (1 + r); vat = gross - net; }
+      $("#out-net", calc).textContent = gbp(Math.round(net * 100) / 100);
+      $("#out-vat", calc).textContent = gbp(Math.round(vat * 100) / 100);
+      $("#out-gross", calc).textContent = gbp(Math.round(gross * 100) / 100);
+      $("#amount-label", calc).textContent = mode === "add" ? "Amount excluding VAT" : "Amount including VAT";
+    };
+    calc.addEventListener("input", run); calc.addEventListener("change", run); run();
+  }
 })();
