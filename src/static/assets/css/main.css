@@ -401,3 +401,4 @@ body.is-preview .cookie-banner { bottom: 60px; }
 .mt-s { margin-top: 14px; } .mt-m { margin-top: 28px; } .mt-l { margin-top: 48px; } .mb-0 { margin-bottom: 0; }
 @media print { .site-header, .mobile-menu, .cookie-banner, .preview-bar { display: none !important; } body { background: #fff; color: #000; } }
 body.is-preview .mobile-menu { padding-bottom: 76px; }
+@media (min-width: 861px) and (max-width: 1240px) { .hero__media { width: 50%; } .hero__line { left: 50%; width: calc(50% * .3); } .hero__text { max-width: 440px; } }
