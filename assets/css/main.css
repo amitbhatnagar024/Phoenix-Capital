@@ -583,3 +583,7 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
 .hero::before { opacity: .38; }
 .page-hero::before, .page-hero--image::before { opacity: .3; }
 @media (max-width: 860px) { .hero::before { opacity: .3; } .page-hero::before, .page-hero--image::before { opacity: .26; } }
+/* v6: lighter still */
+.hero::before { opacity: .48; }
+.page-hero::before, .page-hero--image::before { opacity: .38; }
+@media (max-width: 860px) { .hero::before { opacity: .38; } .page-hero::before, .page-hero--image::before { opacity: .32; } }
