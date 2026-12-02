@@ -587,3 +587,7 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
 .hero::before { opacity: .48; }
 .page-hero::before, .page-hero--image::before { opacity: .38; }
 @media (max-width: 860px) { .hero::before { opacity: .38; } .page-hero::before, .page-hero--image::before { opacity: .32; } }
+/* v7: ghost-like, present but barely noticed */
+.hero::before { opacity: .14; }
+.page-hero::before, .page-hero--image::before { opacity: .11; }
+@media (max-width: 860px) { .hero::before { opacity: .11; } .page-hero::before, .page-hero--image::before { opacity: .09; } }
