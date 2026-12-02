@@ -579,3 +579,7 @@ body.is-preview .mobile-menu { padding-bottom: 76px; }
 .hero::before { opacity: .26; }
 .page-hero::before, .page-hero--image::before { opacity: .2; }
 @media (max-width: 860px) { .hero::before { opacity: .2; } .page-hero::before, .page-hero--image::before { opacity: .17; } }
+/* v5: lighter, paler gold so the sweep reads light rather than dark */
+.hero::before { opacity: .38; }
+.page-hero::before, .page-hero--image::before { opacity: .3; }
+@media (max-width: 860px) { .hero::before { opacity: .3; } .page-hero::before, .page-hero--image::before { opacity: .26; } }
